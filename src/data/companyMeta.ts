@@ -1,0 +1,652 @@
+import type { PlacementType, SierSubTag, TokyoLikelihood } from '../types/company';
+
+export interface CompanyPlacementMeta {
+  type: PlacementType;
+  tokyoLikelihood: TokyoLikelihood;
+  shortLabel: string;
+  note?: string;
+}
+
+/**
+ * 金融系SIer（銀行・証券・信託・決済・系統金融・リース等）
+ */
+export const FINANCE_SIER_IDS = new Set<string>([
+  'nri',
+  'dir',
+  'jri',
+  'mizuho-rt',
+  'muit',
+  'musk',
+  'mus-is',
+  'mri-dcs',
+  'sakura-is',
+  'nochu-info',
+  'orix-sys',
+  'jsol',
+  'nttdata-ft',
+  'nttdata-force',
+  'nttdata-frontier',
+  'tis',
+]);
+
+/**
+ * 保険系SIer（生命保険・損害保険）
+ */
+export const INSURANCE_SIER_IDS = new Set<string>([
+  'tokiomarine-sys',
+  'msad-systems',
+  'sompo-systems',
+  'nissay-it',
+  'dl-techx',
+  'mytecno',
+  'slc',
+  'kampo-ss',
+]);
+
+export function getSierSubTagsById(id: string): SierSubTag[] {
+  const tags: SierSubTag[] = [];
+  if (FINANCE_SIER_IDS.has(id)) tags.push('金融系');
+  if (INSURANCE_SIER_IDS.has(id)) tags.push('保険系');
+  return tags;
+}
+
+/**
+ * 理系・技術職ベースでの実配属傾向マップ
+ * （本社所在地ではなく、実際に配属・異動しやすい拠点と地方製作所/全国転勤リスクを反映）
+ */
+export const COMPANY_PLACEMENT_META: Record<string, CompanyPlacementMeta> = {
+  // ===== メーカー（本体） =====
+  'mitsubishi-electric': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'low',
+    shortLabel: '全国製作所（鎌倉・兵庫等）',
+    note: '本社は丸の内ですが、理系技術職は鎌倉・尼崎・神戸・名古屋・姫路・福岡など各地の製作所・研究所配属が中心です。',
+  },
+  'fuji-electric': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'low',
+    shortLabel: '製作所中心（三重・長野・川崎）',
+    note: '本社は大崎ですが、理系技術職は日野・川崎のほか三重・長野（松本）・山梨・千葉などの製作所配属が多くなります。',
+  },
+  subaru: {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '群馬（太田）・三鷹・渋谷',
+    note: '渋谷のAI拠点（SUBARU Lab）や三鷹もありますが、車両開発の主拠点は群馬県太田市で地方勤務の可能性が高いです。',
+  },
+  canon: {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '首都圏・宇都宮・大分等',
+    note: '下丸子・川崎・平塚の首都圏拠点が厚い一方、半導体露光装置（宇都宮）やカメラ（大分等）の事業所配属もあります。',
+  },
+  ricoh: {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '首都圏・静岡等',
+    note: '大森・品川・海老名・新横浜の首都圏R&Dが中心ですが、一部静岡等の事業拠点への配属可能性があります。',
+  },
+  oki: {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '首都圏・高崎・静岡等',
+    note: '虎ノ門・芝浦・蕨の首都圏拠点に加え、群馬（高崎）・静岡・福島などの開発/生産拠点への配属があります。',
+  },
+  'panasonic-connect': {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京・横浜・大阪・福岡',
+    note: '汐留本社・横浜に加え、事業部門により大阪（門真等）や福岡の開発拠点への配属可能性があります。',
+  },
+  denso: {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '愛知（刈谷）中心・東京',
+    note: '品川・羽田のソフト拠点もありますが、理系職の大多数は愛知県（刈谷本社・名古屋周辺）配属になります。',
+  },
+  'seiko-epson': {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '長野（諏訪）中心・東京',
+    note: '研究開発・設計の主力拠点は長野県（諏訪・塩尻・松本）であり、東京配属は限定的です。',
+  },
+  omron: {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '京都・滋賀中心・東京',
+    note: '京都本社・京阪奈・草津（滋賀）など関西圏の開発拠点が主軸です。',
+  },
+  murata: {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '京都・滋賀・横浜等',
+    note: '横浜みなとみらい拠点もありますが、理系職は京都・滋賀・北陸など関西/工場拠点の比率が高めです。',
+  },
+
+  // ===== 鉄道・鉄道IT =====
+  'jr-east': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '首都圏・東日本エリア全域',
+    note: '総合職・IT系は東京圏中心になりやすい一方、東日本エリア（仙台・新潟等）への異動・地方勤務があります。',
+  },
+  'jr-west': {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '大阪中心・西日本エリア',
+    note: '本社は大阪。近畿・北陸・中国・博多など西日本エリアでの勤務になります。',
+  },
+  'tokyo-metro': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京限定（転勤なし）',
+    note: '都内沿線エリア限定のため、全国転勤の心配はありません。',
+  },
+  'jr-system': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（代々木・国立）中心',
+  },
+  jeis: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京・大宮中心（一部東日本）',
+  },
+  'jr-west-its': {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '大阪（新大阪）限定中心',
+  },
+  'jr-central-jtis': {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '名古屋中心・東京',
+  },
+  'jr-kyushu-ss': {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '福岡（博多）限定中心',
+  },
+  'itec-hankyu-hanshin': {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '大阪（梅田）中心・東京',
+  },
+
+  // ===== 通信・インフラ =====
+  'ntt-east': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'low',
+    shortLabel: '東日本17都道県（異動あり）',
+    note: '東京本社だけでなく、北海道・東北・甲信越・北関東など東日本各地への支店配属・転勤があります。',
+  },
+  'ntt-east-group': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'low',
+    shortLabel: '東日本17都道県（地域配属）',
+  },
+  'ntt-me': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'low',
+    shortLabel: '東日本17都道県（現場拠点）',
+  },
+  'ntt-west': {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '大阪中心・西日本30府県',
+  },
+  optage: {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '大阪（京橋）中心・東京',
+  },
+  'docomo-cs': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '関東甲信越（1都9県）',
+    note: '東京・首都圏だけでなく、茨城・栃木・群馬・山梨・長野・新潟の支店配属もあります。',
+  },
+  'kddi-eng': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'low',
+    shortLabel: '全国通信拠点（異動あり）',
+  },
+  'ntt-docomo': {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京中心（全国支社あり）',
+  },
+  kddi: {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京（高輪）中心・全国支社',
+  },
+  softbank: {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京（竹芝）中心・全国拠点',
+  },
+  jcom: {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京中心・全国エリア局',
+  },
+
+  // ===== メーカー系SIer =====
+  fujitsu: {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京・川崎中心（全国拠点）',
+  },
+  nec: {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京・府中・玉川中心',
+  },
+  hitachi: {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京・横浜中心（全国拠点）',
+  },
+  'toshiba-ds': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '川崎・府中中心（一部支社）',
+  },
+  'toshiba-tsys': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '川崎・府中中心（関西/東海）',
+  },
+  'hitachi-solutions': {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京・横浜中心（フルリモート可）',
+  },
+  'hitachi-solutions-create': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（品川）・神奈川中心',
+  },
+  'hitachi-systems': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京中心・全国約300拠点',
+    note: '大崎本社が多い一方、保守・インフラ系職種は全国約300拠点への配属可能性があります。',
+  },
+  'hitachi-systems-es': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '横浜・東京中心・全国拠点',
+  },
+  'hitachi-social': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京中心・全国支社展開',
+  },
+  'nec-solution-innovators': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京中心・全国47都道府県網',
+    note: 'フルリモート浸透していますが、地域事業部採用など全国拠点での勤務枠も大きいです。',
+  },
+  'nec-nexsolutions': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京中心・全国支社あり',
+  },
+  nesic: {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京中心・全国400拠点網',
+  },
+  mdis: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京・鎌倉中心（一部支社）',
+  },
+  'melco-di': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（丸の内・三田）・鎌倉',
+  },
+  'canon-its': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（品川・天王洲）中心',
+  },
+
+  // ===== ユーザー系（非首都圏・全国拠点など特記事項ある企業） =====
+  'nttdata-kansai': {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '大阪中心（転勤ほぼなし）',
+  },
+  'nttdata-cs': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'low',
+    shortLabel: '全国約189拠点（CE/保守）',
+    note: '全国のオンサイト保守・データセンタ運用を担うため、地方拠点配属の可能性が高いです。',
+  },
+  'ntt-docomo-solutions': {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（品川・幕張）中心',
+  },
+  'ntt-at': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '新宿・武蔵野・川崎・厚木中心',
+  },
+  'ntt-technocross': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '横浜・品川中心（リモート可）',
+  },
+  'nttdata-mse': {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '横浜（みなとみらい）中心',
+  },
+  'nttdata-force': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '新横浜・首都圏限定中心',
+  },
+  'nttdata-sms': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（豊洲）中心',
+  },
+  'nttdata-frontier': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（品川・豊洲）中心',
+  },
+  'nttdata-bizsys': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（品川・大崎）中心',
+  },
+  'nttdata-wave': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（千駄ヶ谷）中心',
+  },
+  'nttdata-intellilink': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（月島・豊洲）中心',
+  },
+  'nttdata-ft': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（豊洲・品川）中心',
+  },
+  'nttdata-ccs': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（品川シーサイド）中心',
+  },
+  'nttdata-i': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（新宿・豊洲）中心',
+  },
+  toyotasystems: {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '愛知（名古屋・豊田）中心',
+    note: '東京拠点も拡大中ですが、トヨタグループ向けの中核は愛知県（名古屋・豊田等）です。',
+  },
+  'tt-systems': {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '名古屋中心・東京（品川）',
+  },
+  'ogis-ri': {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '大阪中心・東京（品川）',
+  },
+  'sei-info': {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '大阪（新大阪）中心・東京',
+  },
+  slc: {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '大阪・東京（2大拠点）',
+  },
+  'jfe-systems': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '首都圏・倉敷・福山等',
+    note: '芝浦・川崎・千葉のほか、製鉄所のある岡山（倉敷）・広島（福山）などへの配属があります。',
+  },
+  nssol: {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京中心（一部製鉄所拠点）',
+  },
+  'nssol-group': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京＋全国地域子会社網',
+  },
+  'yamato-sd': {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（豊洲・羽田）中心',
+  },
+  'nochu-info': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（品川・大手町・府中）',
+  },
+  'orix-sys': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（浜松町）中心・大阪',
+  },
+  'intage-technosphere': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（西東京・秋葉原）中心',
+  },
+  'sompo-systems': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（立川・新宿・府中）',
+  },
+  'kampo-ss': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（品川・大手町）中心',
+  },
+  'mus-is': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（木場・大手町・豊洲）',
+  },
+  mytecno: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（東陽町・丸の内）',
+  },
+  'tokiomarine-sys': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（多摩・大手町）中心',
+  },
+  'msad-systems': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（新川・府中・多摩）中心',
+  },
+  'dl-techx': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（西新宿・豊洲）中心',
+  },
+  musk: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（芝浦・府中・丸の内）',
+  },
+  muit: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（芝浦・多摩・大手町）',
+  },
+  dir: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（木場・丸の内）中心',
+  },
+  'mizuho-rt': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（竹橋・品川・豊洲）',
+  },
+  'sakura-is': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（白金高輪）中心・大阪',
+  },
+  jri: {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（大崎・品川）・大阪',
+  },
+  'nissay-it': {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京（蒲田）・大阪（2拠点）',
+  },
+  'nri-netcom': {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京・横浜・大阪（リモート可）',
+  },
+  'dentsusoken-tech': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（品川）中心',
+  },
+
+  // ===== 独立系 / 外資 / SaaS / その他IT =====
+  otsuka: {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京中心・全国主要都市',
+    note: '首都圏比率は高いですが、全国の営業拠点・支社への配属・転勤があります。',
+  },
+  uniadex: {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京（豊洲）・全国180拠点',
+  },
+  'ctc-tech': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京中心・全国100拠点',
+  },
+  'ricoh-japan': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'low',
+    shortLabel: '全国47都道府県（地域配属）',
+    note: '全国47都道府県に支社・営業所を展開しており、勤務エリア確認が必須です。',
+  },
+  jast: {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '大阪・東京（2本社制）',
+  },
+  citycom: {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '大阪（北浜）・東京（新宿）',
+  },
+  sky: {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '大阪・東京（2本社制）・全国',
+  },
+  future: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（大崎）中心',
+  },
+  'dentsu-digital': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（汐留）中心（リモート可）',
+  },
+  avanade: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（六本木）中心（リモート可）',
+  },
+  'tcs-japan': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（六本木）中心',
+  },
+  'dxc-japan': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京中心（フルリモート可）',
+  },
+  'hpe-japan': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京中心（フルリモート可）',
+  },
+  moneyforward: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（田町）中心',
+  },
+  freee: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（大崎）中心',
+  },
+  sansan: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（渋谷）中心',
+  },
+  'gmo-internet': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（渋谷）中心',
+  },
+  rakuten: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（二子玉川）中心',
+  },
+  'softcreate-hd': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（渋谷）中心',
+  },
+  baudroie: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（六本木・首都圏）中心',
+  },
+  cij: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '横浜・東京中心',
+  },
+  nid: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（晴海）・横浜中心',
+  },
+};
