@@ -77,9 +77,9 @@ export const CompanyCard: React.FC<CompanyCardProps> = ({
 
       {/* Right: Unified Aligned Numeric Strip */}
       <div className="flex shrink-0 items-center justify-between gap-3 border-t border-slate-100 pt-2.5 md:border-t-0 md:pt-0">
-        <div className="grid grid-cols-4 gap-4 text-right font-num">
-          <div className="w-36">
-            <div className="flex items-center justify-end gap-1 text-[10px] text-slate-400">
+        <div className="grid w-full grid-cols-2 gap-x-4 gap-y-2 text-left font-num sm:w-auto sm:grid-cols-4 sm:text-right">
+          <div className="sm:w-36">
+            <div className="flex items-center gap-1 text-[10px] text-slate-400 sm:justify-end">
               <span
                 className={`rounded-[3px] px-1 py-0.5 text-[9px] font-semibold leading-none ${
                   salaryInfo.isOfficial
@@ -99,7 +99,7 @@ export const CompanyCard: React.FC<CompanyCardProps> = ({
             </div>
           </div>
 
-          <div className="w-12">
+          <div className="sm:w-12">
             <div className="text-[10px] text-slate-400">月残業</div>
             <div
               className={`mt-0.5 text-[13.5px] font-semibold ${
@@ -113,7 +113,7 @@ export const CompanyCard: React.FC<CompanyCardProps> = ({
             </div>
           </div>
 
-          <div className="w-12 text-center">
+          <div className="sm:w-12 sm:text-center">
             <div className="text-[10px] text-slate-400">難易度</div>
             <div className="mt-0.5">
               <span
@@ -124,7 +124,7 @@ export const CompanyCard: React.FC<CompanyCardProps> = ({
             </div>
           </div>
 
-          <div className="w-16">
+          <div className="sm:w-16">
             <div className="text-[10px] text-slate-400">新卒採用</div>
             <div className="mt-0.5 text-[13.5px] font-semibold text-slate-800">
               {company.annualHiring}
