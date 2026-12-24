@@ -72,9 +72,52 @@ export type HiringScale =
   | '少数精鋭（〜99名）';
 
 export interface SalaryByAge {
+  age25?: number | null; // 25歳時点の推定年収 (万円)
   age30: number; // 30歳時点の推定年収 (万円)
   age35: number; // 35歳時点の推定年収 (万円)
   age40: number; // 40歳時点の推定年収 (万円)
+  age45?: number | null; // 45歳時点の推定年収 (万円)
+  age50?: number | null; // 50歳時点の推定年収 (万円)
+}
+
+export interface AuditedSalaryByAge {
+  age25: number | null;
+  age30: number | null;
+  age35: number | null;
+  age40: number | null;
+  age45: number | null;
+  age50: number | null;
+  basisNote: string;
+}
+
+export interface AuditedSourceLink {
+  label: string;
+  url?: string;
+}
+
+export interface AuditedSalaryRecord {
+  status: 'official' | 'estimated';
+  officialSourceLabel?: string;
+  primarySalary: number;
+  minSalary: number;
+  maxSalary: number;
+  companyAvgAge: number | null;
+  companyAvgAgeNote: string;
+  reviewEstSalary: number | null;
+  reviewAvgAge: number | null;
+  reviewSampleCount: number | null;
+  reviewSummary: string;
+  estimationMethodShort: string;
+  estimationMethodDetail: string;
+  credibilityRank: '最高（公式公表）' | '高' | '中' | '低（参考幅）';
+  credibilitySummary: string;
+  credibilityDetail: string;
+  salaryByAge: AuditedSalaryByAge;
+  corporateNote?: string;
+  dataYear: string;
+  auditedAt: string;
+  sources: AuditedSourceLink[];
+  unconfirmedItems: string[];
 }
 
 export interface CompanyScores {

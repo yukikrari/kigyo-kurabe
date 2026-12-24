@@ -8,10 +8,13 @@ import {
   formatEmployees,
   formatRevenue,
   getAgeBiasInsight,
+  getCompanyAvgAgeDisplay,
   getCompanyIndustry,
   getOfficialSourceLabel,
   getPlacementInfo,
   getPrimarySalary,
+  getSalaryAudit,
+  getSalaryByAgeFull,
   getSalaryCredibility,
   getSierSubTags,
   PLACEMENT_TYPE_STYLES,
@@ -54,6 +57,8 @@ export const CompanyDetailModal: React.FC<CompanyDetailModalProps> = ({
   const estSalary = calcEstimatedAvgSalary(company);
   const credibility = getSalaryCredibility(company);
   const ageInsight = getAgeBiasInsight(company);
+  const salaryAudit = getSalaryAudit(company);
+  const salaryByAgeFull = getSalaryByAgeFull(company);
   const diffStyle = DIFFICULTY_STYLES[company.difficultyRank];
   const industry = getCompanyIndustry(company);
   const placement = getPlacementInfo(company);
@@ -136,7 +141,7 @@ export const CompanyDetailModal: React.FC<CompanyDetailModalProps> = ({
                 </span>
               </div>
               <div className="mt-0.5 text-[10.5px] text-slate-400 font-num">
-                平均 {company.avgAge.toFixed(1)}歳
+                {getCompanyAvgAgeDisplay(company)}
               </div>
             </div>
 
@@ -196,51 +201,124 @@ export const CompanyDetailModal: React.FC<CompanyDetailModalProps> = ({
           <section className="border-b border-slate-200 py-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xs font-bold tracking-wide text-[#162B4D]">
-                年収データ・信憑性（公式公表値 ／ OpenMoney基準）
+                年収データ・信憑性（{salaryAudit ? '個別精査済' : '公式公表優先 ／ 参考推定'}）
               </h3>
               <span
                 className={`rounded-[3px] border px-2 py-0.5 text-[10.5px] font-semibold ${credibility.badgeClass}`}
               >
-                信憑性：{credibility.rank}
+                信頼度：{credibility.rank}
               </span>
             </div>
 
+            {salaryAudit?.corporateNote && (
+              <div className="mt-3 rounded-[3px] border border-[#EAD5BC] bg-[#FDF7F0] px-3 py-2 text-[11px] leading-relaxed text-[#7A4815]">
+                <strong className="font-semibold">法人・再編注記：</strong>
+                {salaryAudit.corporateNote}
+              </div>
+            )}
+
             <dl className="mt-3.5 divide-y divide-slate-100 border-y border-slate-200 text-xs">
               <div className="flex items-baseline justify-between gap-3 py-2.5">
-                <dt className="shrink-0 text-slate-500">適用賃金カーブ</dt>
+                <dt className="shrink-0 text-slate-500">データ区分・手法</dt>
                 <dd className="text-right font-medium text-slate-900">
-                  {estSalary.curve.label}
+                  {getOfficialSourceLabel(company)}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-3 py-2.5">
-                <dt className="shrink-0 text-slate-500">データ基準・サンプル規模</dt>
+                <dt className="shrink-0 text-slate-500">全社員平均年齢</dt>
                 <dd className="text-right font-medium text-slate-900 font-num">
-                  {getOfficialSourceLabel(company)} ／ サンプル目安 約
-                  {credibility.sampleCount.toLocaleString()}件
+                  {salaryAudit
+                    ? salaryAudit.companyAvgAgeNote
+                    : `${company.avgAge.toFixed(1)}歳`}
                 </dd>
               </div>
-              <div className="flex items-baseline justify-between gap-3 py-2.5">
-                <dt className="shrink-0 text-slate-500">OpenMoney生値 → 換算レンジ</dt>
-                <dd className="text-right font-num text-slate-800">
-                  {estSalary.reviewSalary}万 ({estSalary.reviewAvgAge.toFixed(1)}歳) ×{' '}
-                  {estSalary.multiplier.toFixed(2)} ＝{' '}
-                  <strong className="text-[#162B4D]">
-                    {estSalary.minSalary}〜{estSalary.maxSalary}万円
-                  </strong>
-                  <div className="mt-0.5 text-[10.5px] text-slate-400">
-                    中央値 {estSalary.estimatedSalary}万円 ／ 統計誤差幅 ±
-                    {estSalary.uncertaintyPct}%（±{estSalary.halfWidth}万）
+              {salaryAudit ? (
+                <>
+                  <div className="flex items-baseline justify-between gap-3 py-2.5">
+                    <dt className="shrink-0 text-slate-500">口コミ各媒体の実測</dt>
+                    <dd className="max-w-[70%] text-right text-[11.5px] leading-relaxed text-slate-800 font-num">
+                      {salaryAudit.reviewSummary}
+                    </dd>
                   </div>
-                </dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-3 py-2.5">
-                <dt className="shrink-0 text-slate-500">年齢別推定（30歳 / 35歳 / 40歳）</dt>
-                <dd className="font-num text-slate-900">
-                  {company.salaryByAge.age30}万 /{' '}
-                  <strong className="text-[#162B4D]">
-                    {company.salaryByAge.age35}万
-                  </strong>{' '}
-                  / {company.salaryByAge.age40}万
+                  <div className="flex items-baseline justify-between gap-3 py-2.5">
+                    <dt className="shrink-0 text-slate-500">
+                      {salaryAudit.status === 'official'
+                        ? '公式平均年収'
+                        : '推定レンジ（代表値）'}
+                    </dt>
+                    <dd className="text-right font-num text-slate-800">
+                      <strong className="text-[#162B4D]">
+                        {primarySalary.displayText}
+                      </strong>
+                      {salaryAudit.status === 'estimated' && (
+                        <span className="ml-1.5 text-[11px] text-slate-500">
+                          （代表値 {salaryAudit.primarySalary}万円）
+                        </span>
+                      )}
+                      <div className="mt-0.5 text-[10.5px] text-slate-400">
+                        対象時期：{salaryAudit.dataYear} ／ 調査日：{salaryAudit.auditedAt}
+                      </div>
+                    </dd>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="flex items-baseline justify-between gap-3 py-2.5">
+                    <dt className="shrink-0 text-slate-500">適用賃金カーブ</dt>
+                    <dd className="text-right font-medium text-slate-900">
+                      {estSalary.curve.label}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 py-2.5">
+                    <dt className="shrink-0 text-slate-500">口コミ基準 → 参考レンジ</dt>
+                    <dd className="text-right font-num text-slate-800">
+                      {estSalary.reviewSalary}万 ({estSalary.reviewAvgAge.toFixed(1)}歳) ×{' '}
+                      {estSalary.multiplier.toFixed(2)} ＝{' '}
+                      <strong className="text-[#162B4D]">
+                        {estSalary.minSalary}〜{estSalary.maxSalary}万円
+                      </strong>
+                      <div className="mt-0.5 text-[10.5px] text-slate-400">
+                        中央目安 {estSalary.estimatedSalary}万円 ／ 参考レンジ幅 ±
+                        {estSalary.halfWidth}万円
+                      </div>
+                    </dd>
+                  </div>
+                </>
+              )}
+              <div className="py-2.5">
+                <dt className="text-slate-500">
+                  年齢別年収目安（25 / 30 / 35 / 40 / 45 / 50歳）
+                </dt>
+                <dd className="mt-2">
+                  <div className="grid grid-cols-3 gap-1.5 font-num sm:grid-cols-6">
+                    {(
+                      [
+                        ['25歳', salaryByAgeFull.age25],
+                        ['30歳', salaryByAgeFull.age30],
+                        ['35歳', salaryByAgeFull.age35],
+                        ['40歳', salaryByAgeFull.age40],
+                        ['45歳', salaryByAgeFull.age45],
+                        ['50歳', salaryByAgeFull.age50],
+                      ] as Array<[string, number | null]>
+                    ).map(([label, val]) => (
+                      <div
+                        key={label}
+                        className="rounded-[3px] border border-[#DCE5F0] bg-[#F7FAFD] px-2 py-1.5 text-center"
+                      >
+                        <div className="text-[10px] text-slate-400">{label}</div>
+                        <div
+                          className={`mt-0.5 text-[12px] font-semibold ${
+                            val !== null ? 'text-[#162B4D]' : 'text-slate-400 font-normal text-[10.5px]'
+                          }`}
+                        >
+                          {val !== null ? `${val}万` : '未確認'}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-1.5 text-[10.5px] leading-relaxed text-slate-500">
+                    {salaryByAgeFull.basisNote}
+                  </p>
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-3 py-2.5">
@@ -251,13 +329,50 @@ export const CompanyDetailModal: React.FC<CompanyDetailModalProps> = ({
               </div>
             </dl>
 
-            <div className="mt-3.5 rounded border border-[#D8E1EC] bg-[#F4F7FB] px-3.5 py-3">
+            <div className="mt-3.5 space-y-2 rounded border border-[#D8E1EC] bg-[#F4F7FB] px-3.5 py-3">
+              {salaryAudit && (
+                <p className="text-[11.5px] leading-relaxed text-slate-800">
+                  <strong className="font-semibold text-[#162B4D]">算出根拠：</strong>
+                  {salaryAudit.estimationMethodDetail}
+                </p>
+              )}
               <p className="text-[11.5px] leading-relaxed text-slate-700">
                 {credibility.detail}
               </p>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">
-                {ageInsight.detail}
-              </p>
+              {!salaryAudit && (
+                <p className="text-[11px] leading-relaxed text-slate-500">
+                  {ageInsight.detail}
+                </p>
+              )}
+              {salaryAudit && salaryAudit.sources.length > 0 && (
+                <div className="border-t border-[#DCE5F0] pt-2 text-[10.5px] text-slate-600">
+                  <div className="font-semibold text-[#162B4D]">主な参照出典</div>
+                  <ul className="mt-1 space-y-0.5">
+                    {salaryAudit.sources.map((src) => (
+                      <li key={src.label}>
+                        {src.url ? (
+                          <a
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[#23457A] underline-offset-2 hover:underline"
+                          >
+                            {src.label}
+                          </a>
+                        ) : (
+                          <span>{src.label}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {salaryAudit && salaryAudit.unconfirmedItems.length > 0 && (
+                <div className="border-t border-[#DCE5F0] pt-2 text-[10.5px] text-slate-500">
+                  <span className="font-semibold text-slate-600">未確認事項：</span>
+                  {salaryAudit.unconfirmedItems.join(' ／ ')}
+                </div>
+              )}
             </div>
           </section>
 

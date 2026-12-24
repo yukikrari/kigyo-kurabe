@@ -11,8 +11,10 @@ import {
   calcEstimatedAvgSalary,
   DIFFICULTY_STYLES,
   formatRevenue,
+  getCompanyAvgAgeNumeric,
   getCompanyIndustry,
   getPrimarySalary,
+  getSalaryByAgeFull,
   getSierSubTags,
   isNttGroupCompany,
 } from '../utils/filterAndFormat';
@@ -96,7 +98,7 @@ const AXIS_OPTIONS: AxisOption[] = [
     max: 47,
     ticks: [30, 35, 40, 45],
     midValue: 39,
-    getValue: (c) => c.avgAge,
+    getValue: (c) => getCompanyAvgAgeNumeric(c) ?? c.avgAge,
   },
   {
     id: 'age35',
@@ -106,7 +108,7 @@ const AXIS_OPTIONS: AxisOption[] = [
     max: 1250,
     ticks: [600, 800, 1000, 1200],
     midValue: 800,
-    getValue: (c) => c.salaryByAge.age35,
+    getValue: (c) => getSalaryByAgeFull(c).age35 ?? c.salaryByAge.age35,
   },
 ];
 

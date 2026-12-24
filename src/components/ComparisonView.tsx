@@ -11,8 +11,11 @@ import {
   DIFFICULTY_STYLES,
   formatEmployees,
   formatRevenue,
+  getCompanyAvgAgeDisplay,
   getCompanyIndustry,
   getPrimarySalary,
+  getSalaryAudit,
+  getSalaryByAgeFull,
   getSalaryCredibility,
 } from '../utils/filterAndFormat';
 import { CompanyLogo } from './CompanyLogo';
@@ -401,8 +404,10 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
                           </span>
                         </div>
                         <div className="mt-1 text-[11px] text-slate-500">
-                          企業平均 {c.avgAge.toFixed(1)}歳 ／ 信憑性：{cred.rank}（約
-                          {cred.sampleCount}件）
+                          {getCompanyAvgAgeDisplay(c)} ／ 信頼度：{cred.rank}
+                          {cred.sampleCount !== null
+                            ? `（確認済 ${cred.sampleCount}件）`
+                            : ''}
                         </div>
                       </td>
                     );
@@ -410,10 +415,11 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
                 </tr>
                 <tr>
                   <td className="px-4 py-2.5 font-medium text-slate-600">
-                    OpenMoney換算レンジ / カーブ
+                    推定根拠 / 参考レンジ
                   </td>
                   {selectedCompanies.map((c) => {
                     const est = calcEstimatedAvgSalary(c);
+                    const audit = getSalaryAudit(c);
                     const best =
                       est.estimatedSalary === maxEstimatedAvg &&
                       selectedCompanies.length > 1;
@@ -422,36 +428,59 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({
                         key={c.id}
                         className="border-l border-slate-100 px-4 py-2.5 font-num text-slate-700"
                       >
-                        <div>
-                          {c.reviewEstSalary}万 ({c.reviewAvgAge.toFixed(1)}歳) →{' '}
-                          <strong className={best ? 'text-[#162B4D]' : 'text-slate-900'}>
-                            {est.minSalary}〜{est.maxSalary}万
-                          </strong>
-                        </div>
-                        <div className="text-[10.5px] text-slate-400">
-                          {est.curve.shortLabel}（×{est.multiplier.toFixed(2)} ／ ±
-                          {est.uncertaintyPct}%）
-                        </div>
+                        {audit ? (
+                          <>
+                            <div>
+                              <strong className={best ? 'text-[#162B4D]' : 'text-slate-900'}>
+                                {audit.status === 'official'
+                                  ? `公式 ${audit.primarySalary}万円`
+                                  : `${audit.minSalary}〜${audit.maxSalary}万円（代表${audit.primarySalary}万）`}
+                              </strong>
+                            </div>
+                            <div className="text-[10.5px] text-slate-400">
+                              {audit.estimationMethodShort}
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <div>
+                              {c.reviewEstSalary}万 ({c.reviewAvgAge.toFixed(1)}歳) →{' '}
+                              <strong className={best ? 'text-[#162B4D]' : 'text-slate-900'}>
+                                {est.minSalary}〜{est.maxSalary}万
+                              </strong>
+                            </div>
+                            <div className="text-[10.5px] text-slate-400">
+                              {est.curve.shortLabel}（×{est.multiplier.toFixed(2)} ／ 参考幅±
+                              {est.halfWidth}万）
+                            </div>
+                          </>
+                        )}
                       </td>
                     );
                   })}
                 </tr>
                 <tr>
                   <td className="px-4 py-2.5 font-medium text-slate-600">
-                    年齢別推定（30 / 35 / 40歳）
+                    年齢別目安（30 / 35 / 40歳）
                   </td>
-                  {selectedCompanies.map((c) => (
-                    <td
-                      key={c.id}
-                      className="border-l border-slate-100 px-4 py-2.5 font-num text-slate-700"
-                    >
-                      {c.salaryByAge.age30} /{' '}
-                      <strong className="text-[#162B4D]">
-                        {c.salaryByAge.age35}
-                      </strong>{' '}
-                      / {c.salaryByAge.age40}万円
-                    </td>
-                  ))}
+                  {selectedCompanies.map((c) => {
+                    const ages = getSalaryByAgeFull(c);
+                    return (
+                      <td
+                        key={c.id}
+                        className="border-l border-slate-100 px-4 py-2.5 font-num text-slate-700"
+                      >
+                        {ages.age30 !== null ? `${ages.age30}` : '未確認'} /{' '}
+                        <strong className="text-[#162B4D]">
+                          {ages.age35 !== null ? `${ages.age35}` : '未確認'}
+                        </strong>{' '}
+                        / {ages.age40 !== null ? `${ages.age40}` : '未確認'}
+                        {ages.age30 !== null || ages.age35 !== null || ages.age40 !== null
+                          ? '万円'
+                          : ''}
+                      </td>
+                    );
+                  })}
                 </tr>
                 <tr>
                   <td className="px-4 py-2.5 font-medium text-slate-600">

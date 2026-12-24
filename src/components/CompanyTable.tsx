@@ -3,6 +3,7 @@ import { ArrowUpDown, ChevronRight } from 'lucide-react';
 import type { SierCompany, SortKey } from '../types/company';
 import {
   DIFFICULTY_STYLES,
+  getCompanyAvgAgeDisplay,
   getCompanyIndustry,
   getPlacementInfo,
   getPrimarySalary,
@@ -244,9 +245,13 @@ export const CompanyTable: React.FC<CompanyTableProps> = ({
                     <span className="text-[11px] text-slate-500">万円</span>
                   </div>
                   <div className="mt-0.5 text-[10.5px] text-slate-400">
-                    平均 {c.avgAge.toFixed(1)}歳
+                    {getCompanyAvgAgeDisplay(c)}
                     {!salaryInfo.isOfficial &&
-                      ` ・ ${salaryInfo.estimatedBreakdown.curve.shortLabel}`}
+                      ` ・ ${
+                        salaryInfo.estimatedBreakdown.isAudited
+                          ? '精査済'
+                          : salaryInfo.estimatedBreakdown.curve.shortLabel
+                      }`}
                   </div>
                 </td>
 

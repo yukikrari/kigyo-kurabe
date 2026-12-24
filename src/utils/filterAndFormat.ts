@@ -3,7 +3,10 @@ import {
   type CompanyPlacementMeta,
   getSierSubTagsById,
 } from '../data/companyMeta';
+import { SALARY_AUDITS } from '../data/salaryAudits';
 import type {
+  AuditedSalaryByAge,
+  AuditedSalaryRecord,
   BusinessModel,
   DifficultyRank,
   FilterState,
@@ -17,6 +20,43 @@ import type {
   SierSubTag,
   WorkLocationArea,
 } from '../types/company';
+
+export function getSalaryAudit(
+  company: SierCompany
+): AuditedSalaryRecord | undefined {
+  return SALARY_AUDITS[company.id];
+}
+
+export function getCompanyAvgAgeNumeric(company: SierCompany): number | null {
+  const audit = getSalaryAudit(company);
+  if (audit) return audit.companyAvgAge;
+  return company.avgAge;
+}
+
+export function getCompanyAvgAgeDisplay(company: SierCompany): string {
+  const age = getCompanyAvgAgeNumeric(company);
+  if (age === null) return '平均年齢 未確認';
+  return `平均 ${age.toFixed(1)}歳`;
+}
+
+export function getSalaryByAgeFull(
+  company: SierCompany
+): AuditedSalaryByAge & { isAudited: boolean } {
+  const audit = getSalaryAudit(company);
+  if (audit) {
+    return { ...audit.salaryByAge, isAudited: true };
+  }
+  return {
+    age25: company.salaryByAge.age25 ?? null,
+    age30: company.salaryByAge.age30,
+    age35: company.salaryByAge.age35,
+    age40: company.salaryByAge.age40,
+    age45: company.salaryByAge.age45 ?? null,
+    age50: company.salaryByAge.age50 ?? null,
+    basisNote: '業界参考モデル（未精査・順次精査中）',
+    isAudited: false,
+  };
+}
 
 export const PLACEMENT_TYPES: PlacementType[] = [
   '首都圏中心',
@@ -362,24 +402,63 @@ export interface EstimatedSalaryBreakdown {
   reviewSalary: number;
   reviewAvgAge: number;
   companyAvgAge: number;
+  isAudited?: boolean;
+  methodShort?: string;
 }
 
 /**
- * OpenMoney平均年収（回答者平均年齢）から、
- * 企業タイプ別の賃金カーブで対象企業の平均年齢へ補正し、
- * サンプル数・年齢外挿幅・社歴に応じた誤差レンジ（min〜max）を算出する。
+ * 精査済み企業は企業別の根拠に基づく推定値・レンジをそのまま返す。
+ * 未精査企業はフォールバックとして口コミ平均から企業平均年齢への参考レンジを算出する。
  */
 export function calcEstimatedAvgSalary(
   company: SierCompany
 ): EstimatedSalaryBreakdown {
+  const audit = getSalaryAudit(company);
   const curve = getCompanyWageCurve(company);
+  if (audit) {
+    const estimatedSalary = audit.primarySalary;
+    const minSalary = audit.minSalary;
+    const maxSalary = audit.maxSalary;
+    const halfWidth = Math.round((maxSalary - minSalary) / 2);
+    const uncertaintyPct =
+      estimatedSalary > 0
+        ? Math.round((halfWidth / estimatedSalary) * 1000) / 10
+        : 0;
+    const reviewSalary = audit.reviewEstSalary ?? company.reviewEstSalary;
+    const reviewAvgAge = audit.reviewAvgAge ?? company.reviewAvgAge;
+    const companyAvgAge = audit.companyAvgAge ?? company.avgAge;
+    const ageGap =
+      audit.companyAvgAge !== null && audit.reviewAvgAge !== null
+        ? Math.round((audit.companyAvgAge - audit.reviewAvgAge) * 10) / 10
+        : 0;
+    return {
+      estimatedSalary,
+      minSalary,
+      maxSalary,
+      uncertaintyPct,
+      halfWidth,
+      curve,
+      multiplier:
+        reviewSalary > 0
+          ? Math.round((estimatedSalary / reviewSalary) * 100) / 100
+          : 1,
+      ageGap,
+      salaryDiff: estimatedSalary - reviewSalary,
+      reviewSalary,
+      reviewAvgAge,
+      companyAvgAge,
+      isAudited: true,
+      methodShort: audit.estimationMethodShort,
+    };
+  }
+
   const reviewFactor = getWageCurveFactor(company.reviewAvgAge, curve.type);
   const companyFactor = getWageCurveFactor(company.avgAge, curve.type);
   const multiplier = companyFactor / reviewFactor;
   const estimatedSalary = Math.round(company.reviewEstSalary * multiplier);
   const ageGap = Math.round((company.avgAge - company.reviewAvgAge) * 10) / 10;
 
-  // 統計的誤差幅（%）の算出：標本誤差 ＋ 外挿距離誤差 ＋ 再編/新設ブレ
+  // 参考レンジ幅（%）の算出：回答規模目安 ＋ 年齢差 ＋ 再編/新設ブレ
   const sampleCount = getEstimatedSampleCount(company);
   let sampleErrorPct = 9.0;
   if (sampleCount >= 500) sampleErrorPct = 2.5;
@@ -411,6 +490,7 @@ export function calcEstimatedAvgSalary(
     reviewSalary: company.reviewEstSalary,
     reviewAvgAge: company.reviewAvgAge,
     companyAvgAge: company.avgAge,
+    isAudited: false,
   };
 }
 
@@ -478,10 +558,21 @@ export interface PrimarySalaryInfo {
 }
 
 export function isOfficialSalary(company: SierCompany): boolean {
+  const audit = getSalaryAudit(company);
+  if (audit) return audit.status === 'official';
   return company.salarySource !== '公開・口コミ推定';
 }
 
 export function getOfficialSourceLabel(company: SierCompany): string {
+  const audit = getSalaryAudit(company);
+  if (audit) {
+    if (audit.status === 'official') {
+      return audit.officialSourceLabel
+        ? `公式公表（${audit.officialSourceLabel}）`
+        : '公式公表値';
+    }
+    return `個別精査推定（${audit.estimationMethodShort}）`;
+  }
   if (company.officialSalarySourceNote) {
     return `公式公表（${company.officialSalarySourceNote}）`;
   }
@@ -491,34 +582,45 @@ export function getOfficialSourceLabel(company: SierCompany): string {
   if (company.salarySource === '公式公表（採用・人的資本等）') {
     return '公式公表（採用・人的資本データ等）';
   }
-  return 'OpenMoney基準・年齢補正';
+  return 'OpenMoney基準・年齢補正（未精査）';
 }
 
 /**
  * 公式平均年収（有報または採用・人的資本等の公式公表）がある企業は公式値を1点でメイン表示し、
- * 未公表企業は「企業タイプ別カーブ＋統計誤差レンジ」をメイン表示する。
+ * 未公表企業は精査済み個別推定レンジ（または参考レンジ）をメイン表示する。
  */
 export function getPrimarySalary(company: SierCompany): PrimarySalaryInfo {
+  const audit = getSalaryAudit(company);
   const estimatedBreakdown = calcEstimatedAvgSalary(company);
   const isOfficial = isOfficialSalary(company);
-  const value = isOfficial
+  const value = audit
+    ? audit.primarySalary
+    : isOfficial
     ? company.avgSalary
     : estimatedBreakdown.estimatedSalary;
-  const minValue = isOfficial ? company.avgSalary : estimatedBreakdown.minSalary;
-  const maxValue = isOfficial ? company.avgSalary : estimatedBreakdown.maxSalary;
+  const minValue = audit
+    ? audit.minSalary
+    : isOfficial
+    ? company.avgSalary
+    : estimatedBreakdown.minSalary;
+  const maxValue = audit
+    ? audit.maxSalary
+    : isOfficial
+    ? company.avgSalary
+    : estimatedBreakdown.maxSalary;
 
   return {
     value,
     minValue,
     maxValue,
     displayText: isOfficial
-      ? `${company.avgSalary.toLocaleString()}万円`
+      ? `${value.toLocaleString()}万円`
       : `${minValue.toLocaleString()}〜${maxValue.toLocaleString()}万円`,
     compactRangeText: isOfficial
-      ? `${company.avgSalary.toLocaleString()}`
+      ? `${value.toLocaleString()}`
       : `${minValue}〜${maxValue}`,
     isOfficial,
-    label: isOfficial ? '公式平均年収' : '推定平均年収（レンジ）',
+    label: isOfficial ? '公式平均年収' : '推定平均年収（参考レンジ）',
     shortBadge: isOfficial ? '公式' : '推定',
     estimatedBreakdown,
   };
@@ -528,18 +630,23 @@ export interface SalaryCredibilityInfo {
   rank: '最高（公式公表）' | '高' | '中' | '低（参考幅）';
   stars: number; // 1-5
   badgeClass: string;
-  sampleCount: number;
+  sampleCount: number | null;
   ageGap: number;
   uncertaintyPct: number;
   summary: string;
   detail: string;
+  isAudited?: boolean;
 }
 
 export function getEstimatedSampleCount(company: SierCompany): number {
+  const audit = getSalaryAudit(company);
+  if (audit && typeof audit.reviewSampleCount === 'number') {
+    return audit.reviewSampleCount;
+  }
   if (typeof company.reviewSampleCount === 'number') {
     return company.reviewSampleCount;
   }
-  // 従業員規模と社歴から口コミ年収サンプル件数の目安を推定
+  // 従業員規模と社歴から口コミ年収サンプル件数の目安を推定（未精査企業用フォールバック）
   const emp = company.employees;
   const recentFactor = company.founded >= 2021 ? 0.45 : 1.0;
   let base = 80;
@@ -557,8 +664,46 @@ export function getEstimatedSampleCount(company: SierCompany): number {
 export function getSalaryCredibility(
   company: SierCompany
 ): SalaryCredibilityInfo {
-  const sampleCount = getEstimatedSampleCount(company);
+  const audit = getSalaryAudit(company);
   const est = calcEstimatedAvgSalary(company);
+
+  if (audit) {
+    const rankMeta: Record<
+      AuditedSalaryRecord['credibilityRank'],
+      { stars: number; badgeClass: string }
+    > = {
+      '最高（公式公表）': {
+        stars: 5,
+        badgeClass: 'border-[#162B4D] bg-[#162B4D] text-white',
+      },
+      高: {
+        stars: 4,
+        badgeClass: 'border-[#1E3A5F]/25 bg-[#EEF2F7] text-[#162B4D]',
+      },
+      中: {
+        stars: 3,
+        badgeClass: 'border-slate-300 bg-slate-100 text-slate-700',
+      },
+      '低（参考幅）': {
+        stars: 2,
+        badgeClass: 'border-slate-300 bg-white text-slate-500',
+      },
+    };
+    const meta = rankMeta[audit.credibilityRank];
+    return {
+      rank: audit.credibilityRank,
+      stars: meta.stars,
+      badgeClass: meta.badgeClass,
+      sampleCount: audit.reviewSampleCount,
+      ageGap: est.ageGap,
+      uncertaintyPct: est.uncertaintyPct,
+      summary: audit.credibilitySummary,
+      detail: audit.credibilityDetail,
+      isAudited: true,
+    };
+  }
+
+  const sampleCount = getEstimatedSampleCount(company);
 
   if (isOfficialSalary(company)) {
     const sourceText = company.officialSalarySourceNote
@@ -576,9 +721,7 @@ export function getSalaryCredibility(
         1
       )}歳）が公式に開示されているため、信憑性は最高水準です。参考としてOpenMoney基準（${
         est.curve.shortLabel
-      }カーブ・サンプル目安 約${sampleCount.toLocaleString()}件）の換算レンジ（${
-        est.minSalary
-      }〜${est.maxSalary}万円）も併記しています。`,
+      }カーブ）の参考レンジ（${est.minSalary}〜${est.maxSalary}万円）も併記しています。`,
     };
   }
 
@@ -590,16 +733,12 @@ export function getSalaryCredibility(
       sampleCount,
       ageGap: est.ageGap,
       uncertaintyPct: est.uncertaintyPct,
-      summary: `サンプル豊富（約${sampleCount.toLocaleString()}件）・年齢差も小さく推定幅が狭い（±${
-        est.uncertaintyPct
-      }%）`,
-      detail: `非上場のため公式平均年収は未公表ですが、OpenMoneyの年収サンプルが約${sampleCount.toLocaleString()}件あり、回答者平均（${company.reviewAvgAge.toFixed(
+      summary: `年齢差が小さく推定レンジ幅が比較的狭い（参考幅 ±${est.halfWidth}万円）`,
+      detail: `非上場のため公式平均年収は未公表ですが、回答者平均（${company.reviewAvgAge.toFixed(
         1
       )}歳）と企業平均（${company.avgAge.toFixed(
         1
-      )}歳）の差も比較的小さいため、誤差幅（±${
-        est.halfWidth
-      }万円程度）を抑えた高精度な推定レンジになっています。`,
+      )}歳）の差が比較的小さいため、参考幅（±${est.halfWidth}万円程度）を抑えた推定レンジとしています。`,
     };
   }
 
@@ -611,14 +750,10 @@ export function getSalaryCredibility(
       sampleCount,
       ageGap: est.ageGap,
       uncertaintyPct: est.uncertaintyPct,
-      summary: `標準的な推定精度（サンプル約${sampleCount.toLocaleString()}件・年齢差+${est.ageGap.toFixed(
+      summary: `標準的な推定目安（年齢差+${est.ageGap.toFixed(1)}歳／参考幅 ±${est.halfWidth}万円）`,
+      detail: `口コミデータをもとに${est.curve.label}で換算していますが、回答者平均と企業平均に${est.ageGap.toFixed(
         1
-      )}歳／±${est.uncertaintyPct}%）`,
-      detail: `OpenMoneyサンプル（約${sampleCount.toLocaleString()}件目安）をもとに${
-        est.curve.label
-      }で補正していますが、回答者平均と企業平均に${est.ageGap.toFixed(
-        1
-      )}歳差があるため、±${est.halfWidth}万円程度のブレ幅を見込んだレンジ（${
+      )}歳差があるため、±${est.halfWidth}万円程度のブレ幅を見込んだ参考レンジ（${
         est.minSalary
       }〜${est.maxSalary}万円）で参照してください。`,
     };
@@ -631,12 +766,10 @@ export function getSalaryCredibility(
     sampleCount,
     ageGap: est.ageGap,
     uncertaintyPct: est.uncertaintyPct,
-    summary: `サンプル少なめ（約${sampleCount.toLocaleString()}件）または年齢外挿幅が大きいため広めのレンジ（±${
-      est.uncertaintyPct
-    }%）`,
-    detail: `非上場かつサンプル数（約${sampleCount.toLocaleString()}件目安）・年齢差（+${est.ageGap.toFixed(
+    summary: `データ制約または年齢外挿幅が大きいため広めの参考レンジ（±${est.halfWidth}万円）`,
+    detail: `非上場かつ年齢差（+${est.ageGap.toFixed(
       1
-    )}歳）・統合再編直後などの要因から推定誤差が大きくなりやすいため、広めのレンジ（${
+    )}歳）・統合再編直後などの要因からブレが大きくなりやすいため、広めの参考レンジ（${
       est.minSalary
     }〜${est.maxSalary}万円）で表示しています。説明会や採用要項での確認をおすすめします。`,
   };
@@ -646,22 +779,23 @@ export function getDisplaySalary(
   company: SierCompany,
   mode: SalaryMetricMode = 'primary'
 ): number {
+  const fullAges = getSalaryByAgeFull(company);
   switch (mode) {
     case 'primary':
       return getPrimarySalary(company).value;
     case 'estimatedByCompanyAge':
       return calcEstimatedAvgSalary(company).estimatedSalary;
     case 'reviewEst':
-      return company.reviewEstSalary;
+      return getSalaryAudit(company)?.reviewEstSalary ?? company.reviewEstSalary;
     case 'age30':
-      return company.salaryByAge.age30;
+      return fullAges.age30 ?? company.salaryByAge.age30;
     case 'age35':
-      return company.salaryByAge.age35;
+      return fullAges.age35 ?? company.salaryByAge.age35;
     case 'age40':
-      return company.salaryByAge.age40;
+      return fullAges.age40 ?? company.salaryByAge.age40;
     case 'official':
     default:
-      return company.avgSalary;
+      return getSalaryAudit(company)?.primarySalary ?? company.avgSalary;
   }
 }
 
@@ -670,32 +804,39 @@ export function getAgeBiasInsight(company: SierCompany): {
   tone: 'young' | 'balanced' | 'senior';
   detail: string;
 } {
-  if (company.avgAge <= 36.5) {
+  const avgAge = getCompanyAvgAgeNumeric(company);
+  if (avgAge === null) {
     return {
-      tag: `平均年齢が若め（${company.avgAge.toFixed(1)}歳）`,
-      tone: 'young',
-      detail: `社員の平均年齢が${company.avgAge.toFixed(
-        1
-      )}歳と業界平均より若いため、公表平均年収の額面以上に「同年齢ベース（30歳/35歳推定）」での給与水準が高くなる傾向があります。`,
+      tag: '平均年齢 未確認',
+      tone: 'balanced',
+      detail:
+        '全社員の平均年齢が公式に非公開（未確認）のため、年齢構成による偏りを正確に測ることができません。推定レンジにはその不確実性を織り込んでいます。',
     };
   }
-  if (company.avgAge >= 42.0) {
+  if (avgAge <= 36.5) {
     return {
-      tag: `平均年齢が高め（${company.avgAge.toFixed(1)}歳）`,
-      tone: 'senior',
-      detail: `社員の平均年齢が${company.avgAge.toFixed(
+      tag: `平均年齢が若め（${avgAge.toFixed(1)}歳）`,
+      tone: 'young',
+      detail: `社員の平均年齢が${avgAge.toFixed(
         1
-      )}歳と高めのため、全社平均年収と20〜30代前半のOpenMoney回答平均（${
-        company.reviewEstSalary
-      }万円／${company.reviewAvgAge.toFixed(1)}歳）には差が出やすくなります。`,
+      )}歳と業界平均より若いため、公表・推定平均年収の額面以上に同年齢ベースでの給与水準や若年構成の影響を意識して比較する必要があります。`,
+    };
+  }
+  if (avgAge >= 42.0) {
+    return {
+      tag: `平均年齢が高め（${avgAge.toFixed(1)}歳）`,
+      tone: 'senior',
+      detail: `社員の平均年齢が${avgAge.toFixed(
+        1
+      )}歳と高めのため、全社平均年収と20〜30代中心の口コミ回答平均には差が出やすくなります。`,
     };
   }
   return {
-    tag: `平均年齢は標準的（${company.avgAge.toFixed(1)}歳）`,
+    tag: `平均年齢は標準的（${avgAge.toFixed(1)}歳）`,
     tone: 'balanced',
-    detail: `社員の平均年齢が${company.avgAge.toFixed(
+    detail: `社員の平均年齢が${avgAge.toFixed(
       1
-    )}歳とSIer業界の標準圏にあり、公表平均と年齢補正ベース（35〜40歳推定）の乖離は比較的小さめです。`,
+    )}歳とSIer業界の標準圏にあり、全社平均と35〜40歳水準の乖離は比較的小さめです。`,
   };
 }
 
