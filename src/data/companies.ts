@@ -4,6 +4,7 @@ import type {
   SierCategory,
   SierCompany,
 } from '../types/company';
+import { CARD_AND_PAYMENT_COMPANIES } from './cardAndPaymentCompanies';
 import { INDEPENDENT_AND_FOREIGN_EXTRA } from './independentAndForeignCompanies';
 import { MAKER_EXTRA_COMPANIES } from './makerCompanies';
 import { MANUFACTURER_COMPANIES } from './manufacturerCompanies';
@@ -36,6 +37,7 @@ export const ALL_CATEGORIES: SierCategory[] = [
   'その他IT・自社系',
   '鉄道・鉄道IT',
   'メーカー（本体）',
+  'カード・決済',
 ];
 
 export const ALL_DOMAINS: string[] = [
@@ -125,6 +127,14 @@ export const CATEGORY_STYLES: Record<
     softBg: 'bg-slate-100/70',
     border: 'border-slate-300',
     text: 'text-slate-700',
+  },
+  'カード・決済': {
+    badge: 'bg-orange-50 text-amber-900 border-amber-200/80',
+    dot: 'bg-amber-700',
+    hex: '#8B5E34',
+    softBg: 'bg-orange-50/60',
+    border: 'border-amber-200',
+    text: 'text-amber-900',
   },
 };
 
@@ -1682,6 +1692,7 @@ export const SIER_COMPANIES: SierCompany[] = [
   ...TELECOM_AND_OTHER_IT_COMPANIES,
   ...RAILWAY_AND_WEB_IT_COMPANIES,
   ...MANUFACTURER_COMPANIES,
+  ...CARD_AND_PAYMENT_COMPANIES,
 ];
 
 export const COMPARISON_PRESETS: ComparisonPreset[] = [
@@ -1726,6 +1737,18 @@ export const COMPARISON_PRESETS: ComparisonPreset[] = [
     title: 'NTTデータ系4社',
     subtitle: 'ウェーブ・フロンティア・SMS・先端技術',
     companyIds: ['nttdata-wave', 'nttdata-frontier', 'nttdata-sms', 'nttdata-intellilink'],
+  },
+  {
+    id: 'card-major-top',
+    title: '大手クレジットカード 4社',
+    subtitle: 'JCB・三井住友カード・三菱UFJニコス・楽天カード',
+    companyIds: ['jcb', 'smcc', 'mufg-nicos', 'rakuten-card'],
+  },
+  {
+    id: 'payment-retail-card',
+    title: '決済代行・流通カード 4社',
+    subtitle: 'GMO-PG・SBペイメント・イオンFS・クレディセゾン',
+    companyIds: ['gmo-pg', 'sb-payment', 'aeon-fs', 'saison'],
   },
   {
     id: 'trading-top',

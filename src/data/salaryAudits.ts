@@ -3577,4 +3577,550 @@ export const SALARY_AUDITS: Record<string, AuditedSalaryRecord> = {
       'ライトハウス50〜54歳データ',
     ],
   },
+
+  // =========================================================================
+  // カード・決済業界（新規追加12社）：2026-12-25 調査・独立再検証完了
+  // =========================================================================
+
+  jcb: {
+    status: 'estimated',
+    primarySalary: 820,
+    minSalary: 750,
+    maxSalary: 890,
+    companyAvgAge: null,
+    companyAvgAgeNote:
+      '公式合算値未確認（公式採用FAQ男女別：男40.7歳/女39.5歳［2024/9］／参考：男女比40.2%/59.8%での加重平均約40.0歳）',
+    reviewEstSalary: 697,
+    reviewAvgAge: 33.0,
+    reviewSampleCount: 462,
+    reviewSummary:
+      'OpenWork 697万（33歳・462人）／OpenMoney 764万（31.3歳・282件・中央値750万）／ライトハウス 662万（33.9歳・146人）',
+    estimationMethodShort: '3媒体計890件＋参考40歳水準OW807万・初任給30万整合',
+    estimationMethodDetail:
+      '公式の合算平均年齢は未公表だが、男女別公式値（男40.7歳・女39.5歳）と厚労省DB男女比（40.2%:59.8%）の参考加重平均は約40.0歳。OW40歳実測807万・45歳876万・LH40〜44歳777万・OM31.3歳764万（中央値750万）および2026年基幹職初任給30.0万を踏まえ、750〜890万円（代表値820万円）と推定。',
+    credibilityRank: '低（参考幅）',
+    credibilitySummary:
+      '3媒体計890件と非常に豊富だが、公式の男女合算平均年齢が非公表のため参考幅として統一',
+    credibilityDetail:
+      '日本発唯一の国際カードブランド（非上場・単体4,472名・営業収益4,662億円・公式年収非公開）です。40歳前後の実測値は780〜850万円付近で綺麗に整合しますが、公式合算平均年齢が未公開のため他業界・Batch 3基準と揃えて低（参考幅）としています。',
+    salaryByAge: {
+      age25: 521,
+      age30: 625,
+      age35: 724,
+      age40: 807,
+      age45: 876,
+      age50: 954,
+      basisNote:
+        'OpenWork（462人）全年代実測準拠。ライトハウス30〜34歳723万・35〜39歳736万・40〜44歳777万とも整合。',
+    },
+    corporateNote:
+      '非上場・独立系（三菱UFJ銀行・三井住友銀行・トヨタFS等出資）。2026年3月期単体営業収益4,662億円・営業利益494億円。2026年10月15日にりそなHDと資本業務提携契約締結。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'JCB公式（採用FAQ男40.7歳/女39.5歳・初任給30.0万・決算公告）', url: 'https://www.jcb.co.jp/' },
+      { label: 'OW（462人・697万）／OM（282件・764万・中央値750万）／LH（146人・662万）' },
+    ],
+    unconfirmedItems: [
+      '単体公式平均年収（非上場のため非公開）',
+      '公式の男女合算平均年齢・院卒別初任給の有無・公式賞与確定月数',
+      'ライトハウス45歳以上の年代別データ',
+    ],
+  },
+
+  smcc: {
+    status: 'estimated',
+    primarySalary: 800,
+    minSalary: 740,
+    maxSalary: 860,
+    companyAvgAge: 42.8,
+    companyAvgAgeNote: '42.8歳（2025年度末・マイナビ2028公式「42歳9ヶ月」・勤続17.5年・単体5,200名）',
+    reviewEstSalary: 647,
+    reviewAvgAge: 32.0,
+    reviewSampleCount: 351,
+    reviewSummary:
+      'OpenWork 647万（32歳・351人）／OpenMoney 722万（29.8歳・約259〜372件・中央値670万）／ライトハウス 624万（34.3歳・150人）',
+    estimationMethodShort: '公式平均42.8歳×OW補間793万＋3媒体・初任給30万整合',
+    estimationMethodDetail:
+      '公式平均年齢42.8歳に対するOW年齢別線形補間は793万円（40歳766万・45歳814万）。OMは29.8歳で722万円（中央値670万）、LHは40〜44歳712万・45〜49歳741万とやや控えめだが、2026年基幹職初任給30.0万・賞与高水準・SMBCファイナンスサービス統合影響も踏まえ740〜860万円（代表値800万円）と推定。',
+    credibilityRank: '中',
+    credibilitySummary:
+      '公式平均年齢42.8歳と3媒体計750件超のデータが800万円前後で安定整合',
+    credibilityDetail:
+      'SMFG 100%子会社（単体5,200名・営業収益7,259億円・非上場・公式年収非公開）です。2024年4月のSMBCファイナンスサービス吸収合併と2026年3月のVポイントマーケティング（旧CCCMKHD）子会社化により事業規模が拡大しています。',
+    salaryByAge: {
+      age25: 479,
+      age30: 604,
+      age35: 699,
+      age40: 766,
+      age45: 814,
+      age50: 852,
+      basisNote:
+        'OpenWork（351人）全年代実測準拠。ライトハウス40〜44歳712万・45〜49歳741万との差（旧セディナ層混在等）に留意。',
+    },
+    corporateNote:
+      '三井住友FG 100%子会社（2026/3期単体営業収益7,259億・5,200名）。2024年4月1日SMBCファイナンスサービス吸収合併。2026年3月31日CCCMKHD子会社化完了（4月1日「Vポイントマーケティング株式会社」へ商号変更済）。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: '三井住友カード公式（2026/3期決算公告・2025年度残業17.8h/有給92.6%）', url: 'https://www.smbc-card.com/' },
+      { label: 'マイナビ2028（42歳9ヶ月・勤続17.5年・初任給30.0万）／OW（351人・647万）／OM（722万）／LH（150人・624万）' },
+    ],
+    unconfirmedItems: [
+      '単体公式平均年収（非上場のため非公開）',
+      '公式賞与確定月数・家賃補給金の上限条件',
+      'OpenMoney厳密な単一集計人数・ライトハウス50〜54歳データ',
+    ],
+  },
+
+  'mufg-nicos': {
+    status: 'estimated',
+    primarySalary: 745,
+    minSalary: 690,
+    maxSalary: 800,
+    companyAvgAge: 43.1,
+    companyAvgAgeNote: '43.1歳（マイナビ・四季報/東洋経済・doda・勤続18.1〜18.4年）',
+    reviewEstSalary: 604,
+    reviewAvgAge: 32.0,
+    reviewSampleCount: 312,
+    reviewSummary:
+      'OpenWork 604万（32歳・312人）／OpenMoney 644万（29.9歳・約58〜81件・中央値600万）／ライトハウス 566万（35.4歳・126人）',
+    estimationMethodShort: '平均年齢43.1歳×OW補間744万＋LH40代754万完全一致',
+    estimationMethodDetail:
+      '平均年齢43.1歳に対するOW年齢別線形補間は744万円（40歳710万・45歳764万）。ライトハウス40〜44歳平均754万円・45〜49歳755万円と極めて綺麗に一致。システム統合費用による最終赤字（2026/3期▲405億円）と2026年初任給30.0万円の両面を踏まえ、690〜800万円（代表値745万円）と推定。',
+    credibilityRank: '中',
+    credibilitySummary:
+      '平均年齢43.1歳に対するOW補間744万とLH40〜49歳754〜755万が完全一致（計500件超）',
+    credibilityDetail:
+      'MUFG 100%子会社（非上場・公式年収非公開）です。2027年4月1日付で「三菱UFJカード株式会社」へ社名変更予定。システム統合費用の負担による2期連続最終赤字には留意してください。',
+    salaryByAge: {
+      age25: 461,
+      age30: 557,
+      age35: 639,
+      age40: 710,
+      age45: 764,
+      age50: 783,
+      basisNote:
+        'OpenWork（312人）全年代実測準拠。ライトハウス40〜44歳754万・45〜49歳755万とほぼ一致。',
+    },
+    corporateNote:
+      'MUFG 100%子会社（2026/3期単体営業収益3,292億・最終赤字▲405億：システム統合費用等）。2027年4月1日付で「三菱UFJカード株式会社」へ社名変更予定。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: '三菱UFJニコス公式（2027/4社名変更発表・採用情報）', url: 'https://www.cr.mufg.jp/' },
+      { label: 'マイナビ・四季報（43.1歳・勤続18.1〜18.4年）／OW（312人・604万）／OM（644万）／LH（126人・566万）' },
+    ],
+    unconfirmedItems: [
+      '単体公式平均年収（非上場のため非公開）',
+      '公式賞与確定月数・システム・デジタルコースの採用枠数',
+      'OpenMoney厳密な単一集計人数・ライトハウス50〜54歳データ',
+    ],
+  },
+
+  'rakuten-card': {
+    status: 'official',
+    officialSourceLabel: '2025年12月期（第26期）有価証券報告書・単体',
+    primarySalary: 817,
+    minSalary: 817,
+    maxSalary: 817,
+    companyAvgAge: 34.0,
+    companyAvgAgeNote: '34.0歳（2025年12月期有報・単体2,208名・勤続7.4年）',
+    reviewEstSalary: 565,
+    reviewAvgAge: 28.0,
+    reviewSampleCount: 157,
+    reviewSummary:
+      'OpenWork 565万（28歳・157人）／OpenMoney 713万（29.5歳・87人・中央値640万）／ライトハウス 524万（27.8歳・76人）',
+    estimationMethodShort: '有価証券報告書（第26期・単体）公式値を採用',
+    estimationMethodDetail:
+      '非上場ながら社債発行等のため有価証券報告書を提出。2025年12月期（第26期）単体平均年間給与8,169,000円（平均年齢34.0歳・勤続7.4年・2,208名）を採用。前期（2024年12月期）は792万円（33.9歳）。親グループ楽天G（4755：850.8万円）とは別法人。',
+    credibilityRank: '最高（公式公表）',
+    credibilitySummary:
+      '2025年12月期有報の単体公式値817万円（平均34.0歳・前期792万円から伸長）をメイン表示',
+    credibilityDetail:
+      '有報提出会社としての公式法定開示値です。口コミサイトは20代（27.8〜29.5歳）に回答者が偏っているため524〜713万円と低く見えますが、OW35歳843万・OM ITエンジニア768万（平均29.5歳）の通り若手〜30代の上昇カーブが非常に急です。',
+    salaryByAge: {
+      age25: 446,
+      age30: 640,
+      age35: 843,
+      age40: 942,
+      age45: null,
+      age50: null,
+      basisNote:
+        'OpenWork（157人）25〜40歳実測準拠（45/50歳未確認）。単体公式平均817万円（34.0歳）と整合。',
+    },
+    corporateNote:
+      '2026年10月1日付のフィンテック事業再編により、楽天銀行による完全子会社化が完了（直接親会社が楽天銀行へ移行・最終親グループは楽天グループ）。2025/12期単体営業収益3,755億円・営業利益約483億円。',
+    dataYear: '2025年12月期（第26期有報）',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: '楽天カード公式', url: 'https://www.rakuten-card.co.jp/' },
+      { label: 'EDINET 楽天カード 第26期有価証券報告書（8,169千円・34.0歳・2,208名）' },
+      { label: 'OW（157人・565万）／OM（87人・713万）／LH（76人・524万）' },
+    ],
+    unconfirmedItems: [
+      '年次有給休暇単独の取得率（公表82〜83%はサクセス休暇合算）',
+      '新卒採用人数実績確定値・公式賞与確定月数・OpenWork 45/50歳値',
+    ],
+  },
+
+  saison: {
+    status: 'official',
+    officialSourceLabel: '2026年3月期（第76期）有価証券報告書・単体',
+    primarySalary: 667,
+    minSalary: 667,
+    maxSalary: 667,
+    companyAvgAge: 44.4,
+    companyAvgAgeNote: '44.4歳（2026年3月期有報・単体3,446名・勤続15.4年）',
+    reviewEstSalary: 516,
+    reviewAvgAge: 32.0,
+    reviewSampleCount: 393,
+    reviewSummary:
+      'OpenWork 516万（32歳・393人）／OpenMoney 603万（30.6歳・45人・中央値551万）／ライトハウス 477万（34.0歳・248人）',
+    estimationMethodShort: '有価証券報告書（第76期・単体）公式値を採用',
+    estimationMethodDetail:
+      '2026年3月期（第76期）有価証券報告書の提出会社単体平均年間給与6,668,835円（平均年齢44.4歳・勤続15.4年・3,446名）を採用。前期（2025年3月期）の6,029,414円（約603万円）から+64万円の大幅賃上げ・好業績反映。',
+    credibilityRank: '最高（公式公表）',
+    credibilitySummary:
+      '東証プライム上場・2026年3月期有報の単体公式値667万円（前期603万から大幅伸長）',
+    credibilityDetail:
+      '法定開示の単体公式平均年収です。全社平均年齢44.4歳に対し口コミ平均は30.6〜34.0歳と約10〜14歳若く、かつ2025〜2026年の大幅処遇改善（初任給Nコース30.1万）前の投稿が多く含まれるため、口コミ平均より実態が高く出ています。',
+    salaryByAge: {
+      age25: 408,
+      age30: 478,
+      age35: 514,
+      age40: 546,
+      age45: 604,
+      age50: 705,
+      basisNote:
+        'OpenWork（393人）全年代実測準拠。2026年3月期の大幅処遇改善（平均603→667万）前の過去口コミを含む点に留意。',
+    },
+    corporateNote:
+      '東証プライム8253。2026年3月期連結純収益4,728億円・事業利益1,020億円（IFRS）。2027年卒向け初任給は大卒Nコース30.1万・院卒Nコース32.74万。',
+    dataYear: '2026年3月期（第76期有報）',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'クレディセゾン公式IR（第76期有価証券報告書・6,668,835円）', url: 'https://www.saisoncard.co.jp/' },
+      { label: 'OW（393人・516万）／OM（45人・603万）／LH（248人・477万）' },
+    ],
+    unconfirmedItems: [
+      '2026年3月期単体営業収益の正確な百万円単位数値',
+      '公式賞与確定月数・借上社宅/住宅手当の上限額詳細',
+    ],
+  },
+
+  'epos-card': {
+    status: 'official',
+    officialSourceLabel: '丸井グループ2026年3月期有報「最大人員会社」公式開示（単体）',
+    primarySalary: 592,
+    minSalary: 592,
+    maxSalary: 592,
+    companyAvgAge: 47.9,
+    companyAvgAgeNote: '47.9歳（丸井G2026年3月期有報「最大人員会社」開示：1,437名・勤続25.1年）',
+    reviewEstSalary: 515,
+    reviewAvgAge: 33.0,
+    reviewSampleCount: 163,
+    reviewSummary:
+      'エポス単体OW11件不足・OM/LH未確認（参考：親会社・丸井G OW 515万/33歳/163人・OM 579万/30.8歳/26人・LH 460万/36.5歳/114人）',
+    estimationMethodShort: '親会社丸井G有報「最大人員会社」公式開示を採用',
+    estimationMethodDetail:
+      '丸井グループ第90期（2026年3月期）有価証券報告書の「最大人員会社」開示にて、エポスカード単体平均年間給与5,917,500円（対前年+3.6%・1,437名・平均47.9歳・勤続25.1年）が公式開示。持株会社丸井G単体（689万円・275名・39.6歳）とは明確に区別。',
+    credibilityRank: '最高（公式公表）',
+    credibilitySummary:
+      '親会社丸井G有報の「最大人員会社」開示で単体公式592万円（47.9歳・勤続25.1年）を確認',
+    credibilityDetail:
+      '非上場子会社ですが、金融庁の人的資本・最大人員会社開示ルールによりエポスカード単体の公式平均年収が有報上で確認できました。なおグループ出向・配置構造により平均年齢47.9歳・勤続25.1年と高めのため、若手・中途採用のレンジとは区別してご覧ください。',
+    salaryByAge: {
+      age25: null,
+      age30: 451,
+      age35: 507,
+      age40: 538,
+      age45: null,
+      age50: null,
+      basisNote:
+        'エポス単体の年齢別統計は未確認のため、一括採用・共通等級の親会社丸井G OpenWork（163人）30〜40歳実測を参考表示。',
+    },
+    corporateNote:
+      '丸井グループ100%子会社（2026/3期単体営業収益1,830億・営業利益423億）。丸井グループ一括採用・出向方式。2025年4月以降、大卒・院卒初任給を31.5万円（27卒32.7万円記載あり）へ大幅引上げ。',
+    dataYear: '2026年3月期（丸井G第90期有報）',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'エポスカード公式', url: 'https://www.eposcard.co.jp/' },
+      { label: '丸井グループ公式IR（2026/3期有報・最大人員会社開示5,917,500円）', url: 'https://www.0101maruigroup.co.jp/' },
+    ],
+    unconfirmedItems: [
+      'エポス単体の口コミ集計値（OW11件不足・OM/LH未確認）',
+      'エポス単体の残業・有給率（表示は丸井G実績）・住宅補助詳細',
+    ],
+  },
+
+  'aeon-fs': {
+    status: 'official',
+    officialSourceLabel: '2026年2月期（第45期）有価証券報告書・単体',
+    primarySalary: 712,
+    minSalary: 712,
+    maxSalary: 712,
+    companyAvgAge: 40.7,
+    companyAvgAgeNote: '40.7歳（2026年2月期有報・単体1,859名・勤続11.6年）',
+    reviewEstSalary: 562,
+    reviewAvgAge: 31.0,
+    reviewSampleCount: 278,
+    reviewSummary:
+      'OpenWork 562万（31歳・278人）／OpenMoney 656万（32.5歳・70件・中央値638万）／ライトハウス 515万（33.0歳・134人）',
+    estimationMethodShort: '有価証券報告書（第45期・単体）公式値を採用',
+    estimationMethodDetail:
+      '2026年2月期（第45期）有価証券報告書の単体平均年間給与7,117千円（約712万円・40.7歳・勤続11.6年・1,859名）を採用。前期（2025年2月期）633万円から+79万円の大幅上昇。2023年6月にイオンクレジットサービスを吸収合併済のため、イオンカード直接運営事業会社の単体数値。',
+    credibilityRank: '最高（公式公表）',
+    credibilitySummary:
+      '東証プライム上場・2026年2月期有報の単体公式値712万円（前期633万から大幅伸長）',
+    credibilityDetail:
+      '法定開示の単体公式平均年収です。2023年6月にイオンカード運営会社を吸収合併しており、純粋持株会社ではなく事業会社単体（1,859名）の数値です（連結子会社イオン銀行は別法人）。',
+    salaryByAge: {
+      age25: 418,
+      age30: 531,
+      age35: 606,
+      age40: 679,
+      age45: 773,
+      age50: null,
+      basisNote:
+        'OpenWork（278人）25〜45歳実測準拠（50歳未確認）。近年の大幅処遇改善（633→712万）反映前の過去口コミを含む点に留意。',
+    },
+    corporateNote:
+      '東証プライム8570（イオン約48.2%）。2026/2期連結営業収益5,694億円。2026年5月1日AFSコーポレーション吸収合併済、2027年2月1日エー・シー・エス債権管理回収吸収合併予定。',
+    dataYear: '2026年2月期（第45期有報）',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'イオンフィナンシャルサービス公式IR（第45期有報・7,117千円）', url: 'https://www.aeonfinancial.co.jp/' },
+      { label: 'OW（278人・562万）／OM（70件・656万）／LH（134人・515万）' },
+    ],
+    unconfirmedItems: [
+      '公式賞与確定月数・借上社宅/補助の上限額詳細',
+      'OpenWork 50歳推定値・ライトハウス45〜49歳データ',
+    ],
+  },
+
+  orico: {
+    status: 'official',
+    officialSourceLabel: '2026年3月期（第66期）有価証券報告書・単体',
+    primarySalary: 666,
+    minSalary: 666,
+    maxSalary: 666,
+    companyAvgAge: 43.1,
+    companyAvgAgeNote: '43.1歳（2026年3月期有報・単体3,866名・勤続17.3年）',
+    reviewEstSalary: 489,
+    reviewAvgAge: 30.0,
+    reviewSampleCount: 336,
+    reviewSummary:
+      'OpenWork 489万（30歳・336人）／OpenMoney 552万（29.7歳・44件・中央値540万）／ライトハウス 480万（32.2歳・201人）',
+    estimationMethodShort: '有価証券報告書（第66期・単体）公式値を採用',
+    estimationMethodDetail:
+      '2026年3月期（第66期）有価証券報告書の単体平均年間給与6,663,653円（約666万円・43.1歳・勤続17.3年・3,866名）を採用。前期（2025年3月期）627万円から+39万円上昇。',
+    credibilityRank: '最高（公式公表）',
+    credibilitySummary:
+      '東証プライム上場・2026年3月期有報の単体公式値666万円（前期627万から上昇）',
+    credibilityDetail:
+      '法定開示の単体公式平均年収です。全社平均年齢43.1歳に対し口コミ平均が30歳前後と13歳以上若いため、口コミ全体平均（480〜552万）は低めに出ています。',
+    salaryByAge: {
+      age25: 394,
+      age30: 488,
+      age35: 569,
+      age40: 633,
+      age45: 679,
+      age50: 709,
+      basisNote:
+        'OpenWork（336人）全年代実測準拠。2026/3期の賃上げ反映後の実態はやや上振れ傾向。',
+    },
+    corporateNote:
+      '東証プライム8585（みずほ銀行33.7%）。2026/3期連結営業収益2,476億円。2027年4月1日に子会社「ビジネスオリコ」吸収合併予定。2027年卒よりIT/データ向け「ジョブコース」新設。',
+    dataYear: '2026年3月期（第66期有報）',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'オリコ公式IR（第66期有報・6,663,653円）', url: 'https://www.orico.co.jp/' },
+      { label: 'OW（336人・489万）／OM（44件・552万）／LH（201人・480万）' },
+    ],
+    unconfirmedItems: [
+      '公式賞与確定月数・住宅補助/社宅の上限額詳細',
+      'ライトハウス50〜54歳データ',
+    ],
+  },
+
+  jaccs: {
+    status: 'official',
+    officialSourceLabel: '2026年3月期（第95期）有価証券報告書・単体',
+    primarySalary: 677,
+    minSalary: 677,
+    maxSalary: 677,
+    companyAvgAge: 40.4,
+    companyAvgAgeNote: '40.4歳（2026年3月期有報・単体2,676名・勤続15.5年）',
+    reviewEstSalary: 492,
+    reviewAvgAge: 30.0,
+    reviewSampleCount: 242,
+    reviewSummary:
+      'OpenWork 492万（30歳・242人）／OpenMoney 497万（28.9歳・29人・中央値450万）／ライトハウス 459万（33.1歳・約190人）',
+    estimationMethodShort: '有価証券報告書（第95期・単体）公式値を採用',
+    estimationMethodDetail:
+      '2026年3月期（第95期・2026/6/22提出）有価証券報告書の単体平均年間給与6,765千円（四捨五入677万円・40.4歳・勤続15.5年・2,676名）を採用。推移：2024/3期618万→2025/3期651万→2026/3期677万円。',
+    credibilityRank: '最高（公式公表）',
+    credibilitySummary:
+      '東証プライム上場・2026年3月期有報の単体公式値677万円（実額6,765千円・着実に伸長）',
+    credibilityDetail:
+      '法定開示の単体公式平均年収です（媒体により切捨676万表記あり、当サイトは四捨五入677万に統一）。口コミ平均は30歳前後のため459〜497万ですが、賞与年5.5〜5.7ヶ月と残業13.0hの堅実な処遇です。',
+    salaryByAge: {
+      age25: 418,
+      age30: 458,
+      age35: 496,
+      age40: 557,
+      age45: 646,
+      age50: null,
+      basisNote:
+        'OpenWork（242人）25〜45歳実測準拠（50歳未確認）。近年の大幅処遇改善（618→677万）と賞与約5.6ヶ月分が過去口コミを上回る背景。',
+    },
+    corporateNote:
+      '東証プライム8584。2025年9月の第三者割当増資（約390億円）完了によりMUFGグループ議決権割合40.00%へ拡大。2026/3期連結営業収益1,923億円。',
+    dataYear: '2026年3月期（第95期有報）',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'ジャックス公式IR（第95期有報・6,765千円）', url: 'https://www.jaccs.co.jp/' },
+      { label: 'OW（242人・492万）／OM（29人・497万）／LH（約190人・459万）' },
+    ],
+    unconfirmedItems: [
+      '単体営業収益・借上げ社宅の具体的自己負担額',
+      'OpenWork 50歳推定値・ライトハウス50〜54歳データ',
+    ],
+  },
+
+  viewcard: {
+    status: 'estimated',
+    primarySalary: 570,
+    minSalary: 500,
+    maxSalary: 640,
+    companyAvgAge: 39.3,
+    companyAvgAgeNote: '39.3歳（2025年4月1日・マイナビ公式・勤続7.1年［旧7.3年］）',
+    reviewEstSalary: 562,
+    reviewAvgAge: 33.0,
+    reviewSampleCount: 39,
+    reviewSummary:
+      'OpenWork 562万（33歳・39人）／OpenMoney 644万（29.1歳・11人・中央値620万）／ライトハウス 458万（34.6歳・37人）',
+    estimationMethodShort: '3媒体折衷（少標本・事務層混在）＋初任給28.5万加味',
+    estimationMethodDetail:
+      '3媒体が458〜644万（幅186万）とばらつくが、LH（458万）は事務系・契約登用層混在による下振れ、OM（644万）はn=11の上振れ傾向。最大サンプルOW（33歳562万）と公式平均年齢39.3歳・2026年初任給28.5万（ライフプラン支援金2万込）を踏まえ、500〜640万円（代表値570万円）と推定。',
+    credibilityRank: '低（参考幅）',
+    credibilitySummary:
+      '少標本（OW39人・OM11人・LH37人）かつ媒体間格差186万円のため広めの参考幅',
+    credibilityDetail:
+      'JR東日本100%子会社（非上場・単体営業収益522億円・公式年収非公開）です。JR東日本本体とは別法人です。口コミ件数が少なくOW年齢別カーブも凹凸が大きいため低信頼・参考幅としています。',
+    salaryByAge: {
+      age25: 498,
+      age30: 467,
+      age35: 482,
+      age40: 529,
+      age45: null,
+      age50: null,
+      basisNote:
+        'OpenWork（39人）25〜40歳実測準拠（少標本のため25歳＞30歳の逆転あり・45/50歳未確認）。',
+    },
+    corporateNote:
+      'JR東日本100%子会社（2026/3期単体営業収益521.8億円・当期純利益17.0億円）。2024年「JRE BANK」銀行代理開始・11月カード名称刷新。2026年4月初任給は大卒28.5万・院卒29.38万（ライフプラン支援金2万込）。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'ビューカード公式（2026/4初任給・決算公告）', url: 'https://www.viewcard.co.jp/' },
+      { label: 'マイナビ（39.3歳・勤続7.1年・残業13h・有給88〜90%）／OW（39人・562万）／OM（11人・644万）／LH（37人・458万）' },
+    ],
+    unconfirmedItems: [
+      '単体公式平均年収（非上場のため非公開）',
+      '公式賞与確定月数・住宅援助金の具体額・独身寮有無',
+      'OpenWork 45/50歳値・ライトハウス45歳以上データ',
+    ],
+  },
+
+  'gmo-pg': {
+    status: 'official',
+    officialSourceLabel: '2026年9月期（第33期・2026/12/17提出）有価証券報告書・単体',
+    primarySalary: 1026,
+    minSalary: 1026,
+    maxSalary: 1026,
+    companyAvgAge: 38.0,
+    companyAvgAgeNote: '38.0歳（2026年9月期有報・単体610名・勤続6.8年）',
+    reviewEstSalary: 744,
+    reviewAvgAge: 31.0,
+    reviewSampleCount: 80,
+    reviewSummary:
+      'OpenWork 744万（31歳・80人）／OpenMoney 834万（32.0歳・39人・中央値750万）／ライトハウス 677万（33.5歳・33人）',
+    estimationMethodShort: '有価証券報告書（第33期・単体）公式値を採用',
+    estimationMethodDetail:
+      '2026年9月期（第33期・2026年12月17日提出）有価証券報告書の単体平均年間給与10,262,394円（約1,026万円・38.0歳・勤続6.8年・610名）を採用。前期2025年9月期1,097万円（37.5歳）よりやや変動（業績連動賞与）。1,400万円未満であることを確認済。',
+    credibilityRank: '最高（公式公表）',
+    credibilitySummary:
+      '東証プライム上場・最新2026年9月期有報の単体公式値1,026万円（前期1,097万）',
+    credibilityDetail:
+      '法定開示の単体公式平均年収です。業績連動賞与の影響で期ごとの変動がありますが、1,000万円超えでかつ38.0歳と若く、決済・カード業界トップの給与水準です。',
+    salaryByAge: {
+      age25: 548,
+      age30: 669,
+      age35: 787,
+      age40: 952,
+      age45: null,
+      age50: null,
+      basisNote:
+        'OpenWork（80人）25〜40歳実測準拠（45/50歳未確認）。40歳OW952万・LH40〜44歳934万と公式水準1,026万が整合。',
+    },
+    corporateNote:
+      '東証プライム3769（GMOインターネットグループ約40.7%）。2026/9期連結売上収益952億円・営業利益376億円（IFRS）。住宅補助なし。',
+    dataYear: '2026年9月期（第33期有報）',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'GMOペイメントゲートウェイ公式IR（第33期有報・10,262,394円）', url: 'https://www.gmo-pg.com/' },
+      { label: 'OW（80人・744万）／OM（39人・834万）／LH（33人・677万）' },
+    ],
+    unconfirmedItems: [
+      'GMO-PG単体での通常コース別・大卒/院卒別の確定初任給内訳',
+      '賞与の公式標準支給月数・OpenWork 45/50歳値',
+    ],
+  },
+
+  'sb-payment': {
+    status: 'estimated',
+    primarySalary: 770,
+    minSalary: 700,
+    maxSalary: 840,
+    companyAvgAge: 38.5,
+    companyAvgAgeNote: '38.5歳（マイナビ・doda 38〜39歳・勤続6.3年［2025年度］）',
+    reviewEstSalary: 770,
+    reviewAvgAge: 37.0,
+    reviewSampleCount: 39,
+    reviewSummary:
+      'OpenWork 770万（37歳・39人）／OpenMoney 754万（31.5歳・13人・中央値630万）／ライトハウス 約700〜710万（約36.3〜37.0歳）',
+    estimationMethodShort: '3媒体700〜770万収束×OW補間757万・賞与加算考慮',
+    estimationMethodDetail:
+      '平均年齢38.5歳に対するOW年齢別線形補間は757万円（35歳677万・40歳791万）。3媒体すべて700〜770万円に収束しており、2026年初任給30.0万・年間標準賞与4.5ヶ月＋業績特別加算・中途比率約80%を踏まえ700〜840万円（代表値770万円）と推定。',
+    credibilityRank: '低（参考幅）',
+    credibilitySummary:
+      '3媒体は700〜770万に綺麗に収束するが、非上場・少標本（OW39人・OM13人）・大型買収直後で参考幅',
+    credibilityDetail:
+      'ソフトバンク100%子会社（非上場・公式年収非公開・ソフトバンク本体とは別法人）です。2026年9月30日にSP.LINKS（旧ソニーペイメントサービス）の子会社化を完了。サンプル規模が小さいため参考幅としています。',
+    salaryByAge: {
+      age25: null,
+      age30: 603,
+      age35: 677,
+      age40: 791,
+      age45: 921,
+      age50: null,
+      basisNote:
+        'OpenWork（39人）30〜45歳実測準拠（25/50歳未確認）。賞与は標準4.5ヶ月＋特別加算賞与。',
+    },
+    corporateNote:
+      'ソフトバンク100%子会社（2026/3期単体売上315億・439名）。2026年9月30日にSP.LINKS（旧ソニーペイメントサービス）の持株会社全株式を取得・子会社化完了。2026年初任給は総合職30.0万。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'SBペイメントサービス公式（2026初任給30.0万・SP.LINKS子会社化）', url: 'https://www.sbpayment.co.jp/' },
+      { label: 'マイナビ・HRMOS（勤続6.3年・有給74%）／OW（39人・770万）／OM（13人・754万）／LH（約700〜710万）' },
+    ],
+    unconfirmedItems: [
+      '単体公式平均年収（非上場のため非公開）',
+      '新卒住宅補助（3年上限）の具体的支給額・エンジニアコース採用人数',
+      'OpenWork 25/50歳値・ライトハウスの正確な単一平均値と回答人数',
+    ],
+  },
 };

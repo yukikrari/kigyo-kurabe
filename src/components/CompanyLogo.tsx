@@ -48,6 +48,10 @@ const VERIFIED_LOGO_OVERRIDES: Record<string, string> = {
     'https://www.google.com/s2/favicons?domain=www.hitachi.co.jp&sz=64',
   'hitachi-social':
     'https://www.google.com/s2/favicons?domain=www.hitachi.co.jp&sz=64',
+  'mufg-nicos':
+    'https://www.google.com/s2/favicons?domain=cr.mufg.jp&sz=64',
+  'sb-payment':
+    'https://www.google.com/s2/favicons?domain=www.softbank.jp&sz=64',
 };
 
 function getHostnames(url: string): { fullHost: string | null; bareHost: string | null } {

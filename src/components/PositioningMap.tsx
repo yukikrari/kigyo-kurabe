@@ -135,6 +135,7 @@ const GROUP_DOT_COLOR: Record<string, string> = {
   '通信・インフラ': '#2E6295',
   '鉄道・交通': '#2D6A5A',
   メーカー: '#475569',
+  'カード・決済': '#8B5E34',
 };
 
 function getDotColor(c: SierCompany, industryScope: IndustryGroup | 'all'): string {

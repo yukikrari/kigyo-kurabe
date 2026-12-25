@@ -761,4 +761,71 @@ export const COMPANY_PLACEMENT_META: Record<string, CompanyPlacementMeta> = {
     tokyoLikelihood: 'high',
     shortLabel: '東京（虎ノ門）・つくば中心（一部札幌）',
   },
+
+  // ===== カード・決済（12社） =====
+  jcb: {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（南青山・高田馬場）・大宮中心',
+    note: 'IT・デジタルアサイン採用は主に東京のシステム本部各部署配属。基幹職は転勤あり／なし選択制。',
+  },
+  smcc: {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京（豊洲）・大阪（今橋）の2本社制',
+    note: 'システム・AI・データコースの初期配属は主に東京または大阪。就業地域限定制度あり。',
+  },
+  'mufg-nicos': {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（秋葉原・本郷）中心・愛知/大阪/福岡',
+    note: '新卒「システム・デジタルコース」の初期配属は原則東京限定。',
+  },
+  'rakuten-card': {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京（南青山）・福岡・仙台・神戸・大阪',
+  },
+  saison: {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（東池袋）中心・N/B/A選択制',
+  },
+  'epos-card': {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（中野）中心・全国マルイ拠点',
+  },
+  'aeon-fs': {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京（神田錦町）中心・全国/海外勤務あり',
+  },
+  orico: {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京（麹町）中心・全国各支店/センター',
+    note: 'システム系ジョブコースは東京中心だが、総合職は全国異動可能性あり。',
+  },
+  jaccs: {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京（恵比寿）中心・全国各事業所',
+    note: '全国転勤型と地域限定型（ホームタウン制度）の選択制。',
+  },
+  viewcard: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（大崎）限定中心・原則転勤なし',
+  },
+  'gmo-pg': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（渋谷フクラス）限定中心',
+  },
+  'sb-payment': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（竹芝）限定中心・テレワーク可',
+  },
 };
