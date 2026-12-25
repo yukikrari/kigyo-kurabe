@@ -649,4 +649,116 @@ export const COMPANY_PLACEMENT_META: Record<string, CompanyPlacementMeta> = {
     tokyoLikelihood: 'high',
     shortLabel: '東京（晴海）・横浜中心',
   },
+  // ===== 新規拡充 SIer 20社 =====
+  nsd: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（神田）・首都圏中心',
+    note: '大阪・名古屋・福岡等にも拠点がありますが、東京・首都圏案件の比率が高く客先常駐が多い構成です。',
+  },
+  comture: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（大崎）・首都圏中心',
+  },
+  systena: {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（汐留）・横浜中心・他主要都市',
+    note: '首都圏中心ですが大阪・名古屋・福岡等にも拠点があり、客先常駐比率が高めです。',
+  },
+  nsw: {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京（渋谷）・横浜・山梨・大阪等',
+    note: '渋谷本社・横浜が主軸ですが、組込み・デバイス系では山梨ITセンター・塩尻・名古屋・大阪等への配属可能性があります。',
+  },
+  techmatrix: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（品川）中心・原則転勤なし',
+  },
+  cac: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（日本橋箱崎町）中心・大阪等',
+  },
+  ines: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（日本橋）・横浜中心（自社内開発）',
+  },
+  ryoyu: {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京・名古屋・神戸・高砂等（製作所密着）',
+    note: '東京本社のほか、三菱重工の主力製作所（名古屋・神戸・高砂・長崎等）に隣接する拠点配属・全国転勤の可能性があります（特にCAE解析・設計系）。',
+  },
+  'tepco-sys': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（門前仲町）中心・原則転勤なし',
+  },
+  'tg-inet': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（浜松町/新宿）・幕張限定',
+    note: '首都圏3拠点（浜松町・新宿・幕張）に完全集約されており、全国転勤リスクはほぼありません。',
+  },
+  'ana-systems': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（羽田）・川崎中心',
+  },
+  'jal-digital': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（田町駅直結）中心・羽田/成田',
+  },
+  'sojitz-ti': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（麹町）中心・転勤選択制あり',
+  },
+  'panasonic-digital': {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '大阪本社・東京（汐留）の2本社制',
+    note: '大阪本社と東京本社の2本社制で関西（大阪）配属比率も高いため、希望勤務地のすり合わせが重要です。',
+  },
+  'fujitsu-japan': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '川崎本社・全国支社（自治体/病院密着）',
+    note: '2026年4月より自治体・医療・文教等の公共分野に特化しており、全国各支社・事業所への配属・転勤可能性があります。',
+  },
+  'fsas-tech': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '川崎・武蔵小杉・全国拠点（CE/インフラ）',
+    note: 'インフラ設計・ハード開発は首都圏が厚い一方、CE（保守・フィールド）職は札幌〜福岡の全国拠点配属があります。',
+  },
+  'melco-sw': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'low',
+    shortLabel: '全国製作所隣接（鎌倉・名古屋・伊丹・神戸等）',
+    note: '本社は港区ですが、技術職は鎌倉・名古屋・稲沢・伊丹・神戸・姫路・長崎など三菱電機の各製作所隣接拠点への配属が中心です。',
+  },
+  'nec-comsys': {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京・川崎（玉川）・我孫子・刈谷・全国8拠点',
+    note: '首都圏（三田・玉川・我孫子）が厚いほか、刈谷（車載）・大阪・福岡など全国8拠点あり（初任配属確約コースあり）。',
+  },
+  'kyndryl-japan': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（六本木）中心・大阪/名古屋',
+    note: '本体は東京（六本木ヒルズ）・大阪・名古屋中心ですが、子会社KJTS枠は全国拠点デリバリー配属となります。',
+  },
+  'capgemini-japan': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（虎ノ門）・つくば中心（一部札幌）',
+  },
 };
