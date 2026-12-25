@@ -27,6 +27,10 @@ export const FINANCE_SIER_IDS = new Set<string>([
   'nttdata-force',
   'nttdata-frontier',
   'tis',
+  'cardnet',
+  'nttdata-luweave',
+  'resona-digital-i',
+  'ags',
 ]);
 
 /**
@@ -827,5 +831,110 @@ export const COMPANY_PLACEMENT_META: Record<string, CompanyPlacementMeta> = {
     type: '首都圏中心',
     tokyoLikelihood: 'high',
     shortLabel: '東京（竹芝）限定中心・テレワーク可',
+  },
+
+  // ===== 新規拡充 SIer 第2弾（20社） =====
+  jbcc: {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（八重洲）中心・大阪/名古屋/福岡',
+  },
+  'argo-graphics': {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京（日本橋）・名古屋・大阪・広島等',
+  },
+  inet: {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '横浜（みなとみらい）中心・全国支店',
+  },
+  'focus-systems': {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（五反田）・愛知・大阪（勤務地別採用）',
+  },
+  core: {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京（三軒茶屋）・神奈川・全国12拠点',
+  },
+  ags: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '埼玉（浦和）・東京限定中心',
+  },
+  'saison-tech': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（赤坂）・大阪・名古屋',
+  },
+  totec: {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '名古屋・東京2本社＋中部/関東/近畿/九州',
+  },
+  'hitachi-isc': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京（秋葉原）・茨城（日立/ひたちなか）・横浜',
+    note: '秋葉原拠点が厚い一方、制御システム開発は茨城県（日立市大みか・ひたちなか）配属の可能性もあります。',
+  },
+  'nec-fielding': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '東京（芝浦）中心・全国326拠点',
+    note: '保守・インフラ系は全国326カ所のサービス拠点への配属・転勤可能性があります。',
+  },
+  fnet: {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '川崎（JR川崎タワー）中心・全国約30拠点',
+  },
+  'sony-gs': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（品川・ソニーシティ）・福岡',
+  },
+  'resona-digital-i': {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '大阪（豊中）本社・東京（深川）',
+  },
+  'nyk-bs': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（茅場町）※2027/4横浜移転予定',
+  },
+  'chuden-cti': {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '名古屋中心・御前崎・東京',
+    note: '中部電力向け中核のため勤務地の大多数は愛知県名古屋市周辺です。',
+  },
+  'fujifilm-ss': {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（西新宿・板橋）中心・全国支社',
+  },
+  'nttdata-luweave': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（大手町）・川崎中心',
+  },
+  'nttdata-newson': {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（田町/三田）中心・主要都市拠点',
+  },
+  'cognizant-japan': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（半蔵門）中心（フルリモート可）',
+  },
+  cardnet: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（新宿・大久保）中心',
   },
 };

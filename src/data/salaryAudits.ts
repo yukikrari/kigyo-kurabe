@@ -4123,4 +4123,842 @@ export const SALARY_AUDITS: Record<string, AuditedSalaryRecord> = {
       'OpenWork 25/50歳値・ライトハウスの正確な単一平均値と回答人数',
     ],
   },
+
+  // =========================================================================
+  // 新規拡充 SIer 第2弾（20社）：2026-12-25 調査・独立再検証完了
+  // =========================================================================
+
+  jbcc: {
+    status: 'estimated',
+    primarySalary: 700,
+    minSalary: 640,
+    maxSalary: 760,
+    companyAvgAge: null,
+    companyAvgAgeNote:
+      '事業会社単体未確認（参考：グループ連結45.8歳・勤続18.6年［2026/3人的資本］／doda事業会社記載約42.0歳）',
+    reviewEstSalary: 621,
+    reviewAvgAge: 34.0,
+    reviewSampleCount: 96,
+    reviewSummary:
+      'OpenWork 621万（34歳・96人）／OpenMoney 743万（33.6歳・13件・中央値730万）／ライトハウス 603万（35.7歳・53人）',
+    estimationMethodShort: '事業会社JBCC 3媒体＋参考42〜46歳水準整合',
+    estimationMethodDetail:
+      '純粋持株会社JBCC HD（17名・1,239万）の有報は除外し、事業会社JBCCの口コミで推計。グループ平均45.8歳（doda42.0歳）に対しOW40歳633万・45歳691万、LH40〜44歳710万・45〜49歳780万。初任給30.0万（固定残業45h含）も踏まえ640〜760万円（代表値700万円）と推定。',
+    credibilityRank: '低（参考幅）',
+    credibilitySummary:
+      '純粋持株会社有報(1,239万)を除外し事業会社実態で推計（単体平均年齢非公開で参考幅）',
+    credibilityDetail:
+      '東証プライム9889は純粋持株会社（単体17名）のため、中核事業会社JBCC株式会社の口コミ3媒体とグループ人的資本データから推定しています。2025年4月にJBATを吸収合併済。',
+    salaryByAge: {
+      age25: 483,
+      age30: 571,
+      age35: 603,
+      age40: 633,
+      age45: 691,
+      age50: 765,
+      basisNote: '事業会社JBCCのOpenWork（96人）全年代実測準拠。LH40〜44歳710万・45〜49歳780万とも整合。',
+    },
+    corporateNote:
+      '東証プライム9889（JBCC HD）の中核事業会社。2025年4月1日にJBアドバンスト・テクノロジー（JBAT）を吸収合併。初任給30.0万（月45h固定残業代含）。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'JBCC公式（2026/3期連結売上760億・残業15.2h）', url: 'https://www.jbcc.co.jp/' },
+      { label: 'JBCC HD第62期有報（参考：HD単体17名は1,239万）／OW（96人・621万）／OM（13件・743万）／LH（53人・603万）' },
+    ],
+    unconfirmedItems: [
+      '事業会社JBCC単体の公式平均年収・公式平均年齢',
+      '固定家賃補助・独身寮の有無',
+    ],
+  },
+
+  'argo-graphics': {
+    status: 'official',
+    officialSourceLabel: '2026年3月期（第42期）有価証券報告書・単体',
+    primarySalary: 806,
+    minSalary: 806,
+    maxSalary: 806,
+    companyAvgAge: 42.3,
+    companyAvgAgeNote: '42.3歳（2026年3月期有報・単体586名・勤続13.0年）',
+    reviewEstSalary: 571,
+    reviewAvgAge: 35.0,
+    reviewSampleCount: 34,
+    reviewSummary:
+      'OpenWork 571万（35歳・27〜41人）／OpenMoney 未確認／ライトハウス 573万（38.0歳・33人）',
+    estimationMethodShort: '有価証券報告書（第42期・単体）公式値を採用',
+    estimationMethodDetail:
+      '2026年3月期（第42期）有価証券報告書の単体平均年間給与8,064千円（約806万円・42.3歳・勤続13.0年・586名）を採用。前期（2025/3期）767万円から+39万円伸長。',
+    credibilityRank: '最高（公式公表）',
+    credibilitySummary: '東証プライム上場・2026年3月期有報の単体公式値806万円（前期767万）',
+    credibilityDetail:
+      '法定開示の単体公式平均年収です。CAD/PLMの高利益モデル（連結営業利益率約15%）で残業約10時間と優秀。口コミは回答数が少なく平均より低めに出ています。',
+    salaryByAge: {
+      age25: null,
+      age30: 513,
+      age35: null,
+      age40: 636,
+      age45: null,
+      age50: null,
+      basisNote: 'OW年齢別推定表は未確認。参考：ライトハウス30〜34歳513万（8人）・40〜44歳636万（7人）。',
+    },
+    corporateNote:
+      '東証プライム7595。2025年5〜7月の自己株式TOBによりSCSKの持分法関連会社から外れ資本関係を解消。2024年ワイドソフトデザイン完全子会社化。',
+    dataYear: '2026年3月期（第42期有報）',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'アルゴグラフィックス公式IR（第42期有報・8,064千円）', url: 'https://www.argo-graph.co.jp/' },
+      { label: 'OW（571万）／LH（33人・573万）' },
+    ],
+    unconfirmedItems: [
+      'OpenWork年齢別推定表・OpenMoney全体統計値',
+      '2026年3月期単体売上高・社員寮の利用条件詳細',
+    ],
+  },
+
+  inet: {
+    status: 'official',
+    officialSourceLabel: '2025年3月期（第54期・最終有報）単体公式値',
+    primarySalary: 649,
+    minSalary: 649,
+    maxSalary: 649,
+    companyAvgAge: 40.2,
+    companyAvgAgeNote: '40.2歳（2025年3月期最終有報・単体953名・勤続16.4年）',
+    reviewEstSalary: 475,
+    reviewAvgAge: 31.0,
+    reviewSampleCount: 92,
+    reviewSummary:
+      'OpenWork 475万（31歳・92人）／OpenMoney 未確認／ライトハウス 450万（31.9歳・79人）',
+    estimationMethodShort: '最終有価証券報告書（2025年3月期・単体）公式値を採用',
+    estimationMethodDetail:
+      '2026年2月26日付の上場廃止に伴い2026/3期有報は非提出。最終提出の2025年3月期（第54期）単体平均年間給与6,489,487円（約649万円・40.2歳・勤続16.4年・953名）を採用（2024/3期637万円）。',
+    credibilityRank: '最高（公式公表）',
+    credibilitySummary: '2025年3月期最終有報649万円を採用（※2026/2オリックスTOBで上場廃止）',
+    credibilityDetail:
+      'オリックス子会社（OFI・01）のTOB成立により2026年2月26日付で上場廃止・完全子会社化。直近の法定開示である2025/3期有報（649万）をメイン表示しています。',
+    salaryByAge: {
+      age25: 401,
+      age30: 472,
+      age35: 495,
+      age40: 520,
+      age45: 581,
+      age50: 696,
+      basisNote: 'OpenWork（92人）全年代実測準拠。全社平均40.2歳で有報649万との差に留意。',
+    },
+    corporateNote:
+      '2026年2月26日付で東証プライム上場廃止（旧9600）・オリックス完全子会社化。2026/3期連結売上423億円・単体1,041名（2026/4時点）。',
+    dataYear: '2025年3月期（最終有報）',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'アイネット公式（2026/3期売上423億・2025年度残業14.1h）', url: 'https://www.inet.co.jp/' },
+      { label: 'EDINET アイネット第54期最終有報（6,489,487円・40.2歳）／OW（92人・475万）／LH（79人・450万）' },
+    ],
+    unconfirmedItems: [
+      '2026年3月期以降の公式平均年収（上場廃止で有報非提出）',
+      'OpenMoney全体統計値・公式有給取得率（%）',
+    ],
+  },
+
+  'focus-systems': {
+    status: 'official',
+    officialSourceLabel: '2026年3月期（第50期）有価証券報告書・単体',
+    primarySalary: 627,
+    minSalary: 627,
+    maxSalary: 627,
+    companyAvgAge: 36.4,
+    companyAvgAgeNote: '36.4歳（2026年3月期有報・単体1,434名・勤続10.8年）',
+    reviewEstSalary: 476,
+    reviewAvgAge: 30.0,
+    reviewSampleCount: 128,
+    reviewSummary:
+      'OpenWork 476〜477万（30歳・128人）／OpenMoney 503万（28.1歳・46人・中央値494万）／ライトハウス 446万（30.4歳・90人）',
+    estimationMethodShort: '有価証券報告書（第50期・単体）公式値を採用',
+    estimationMethodDetail:
+      '2026年3月期（第50期）有価証券報告書の単体平均年間給与6,272千円（約627万円・36.4歳・勤続10.8年・1,434名）を採用。前期（2025/3期）588万円から+39万円大幅上昇。',
+    credibilityRank: '最高（公式公表）',
+    credibilitySummary: '東証プライム上場・2026年3月期有報の単体公式値627万円（前期588万）',
+    credibilityDetail:
+      '法定開示の単体公式平均年収です。賞与年間5.4ヶ月実績＋住宅手当一律2.2万円＋独身寮（月1.8万円実績）を含め、若手〜中堅の実質水準は安定しています。',
+    salaryByAge: {
+      age25: 402,
+      age30: 467,
+      age35: 521,
+      age40: 562,
+      age45: null,
+      age50: null,
+      basisNote: 'OpenWork（128人）25〜40歳実測準拠（45/50歳未確認）。',
+    },
+    corporateNote:
+      '東証プライム4662（非連結）。2026/3期売上357億円（過去最高）。2026年4月に公共社会ソリューション事業本部・メディカルAI推進室を新設。',
+    dataYear: '2026年3月期（第50期有報）',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'フォーカスシステムズ公式IR（第50期有報・6,272千円・賞与5.4ヶ月）', url: 'https://www.focus-s.com/' },
+      { label: 'OW（128人・476万）／OM（46人・503万）／LH（90人・446万）' },
+    ],
+    unconfirmedItems: ['OpenWork 45/50歳値・ライトハウス45歳以上データ'],
+  },
+
+  core: {
+    status: 'official',
+    officialSourceLabel: '2026年3月期（第57期）有価証券報告書・単体',
+    primarySalary: 701,
+    minSalary: 701,
+    maxSalary: 701,
+    companyAvgAge: 40.6,
+    companyAvgAgeNote: '40.6歳（2026年3月期有報・単体1,013名・勤続15.6年）',
+    reviewEstSalary: 474,
+    reviewAvgAge: 32.0,
+    reviewSampleCount: 53,
+    reviewSummary:
+      'OpenWork 474万（32歳・53人）／OpenMoney 回答1人のみ未確認／ライトハウス 443万（33.0歳・80人）',
+    estimationMethodShort: '有価証券報告書（第57期・単体）公式値を採用',
+    estimationMethodDetail:
+      '2026年3月期（第57期）有価証券報告書の単体平均年間給与7,010千円（約701万円・40.6歳・勤続15.6年・1,013名）を採用。前期（2025/3期）671万円から+30万円上昇。',
+    credibilityRank: '最高（公式公表）',
+    credibilitySummary: '東証プライム上場・2026年3月期有報の単体公式値701万円（前期671万）',
+    credibilityDetail:
+      '法定開示の単体公式平均年収です。口コミ（OW474万・LH443万）とは大きな開きがあるため、職種・役職・配属部門や近年の賃上げ差に留意してください。',
+    salaryByAge: {
+      age25: 356,
+      age30: 444,
+      age35: 510,
+      age40: 569,
+      age45: null,
+      age50: null,
+      basisNote: 'OpenWork（53人）25〜40歳実測準拠（45/50歳未確認）。',
+    },
+    corporateNote:
+      '東証プライム2359。2026/3期連結売上265億円（過去最高）。2025年12月にソフト流通センターを子会社化。',
+    dataYear: '2026年3月期（第57期有報）',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'コア公式IR（第57期有報・7,010千円）', url: 'https://www.core.co.jp/' },
+      { label: 'OW（53人・474万）／LH（80人・443万）' },
+    ],
+    unconfirmedItems: ['OpenMoney全体統計値（回答1人のみ）・OpenWork 45/50歳値'],
+  },
+
+  ags: {
+    status: 'official',
+    officialSourceLabel: '2026年3月期（第31期）有価証券報告書・単体',
+    primarySalary: 689,
+    minSalary: 689,
+    maxSalary: 689,
+    companyAvgAge: 43.3,
+    companyAvgAgeNote: '43.3歳（2026年3月期有報・単体846名・勤続19.4年）',
+    reviewEstSalary: 503,
+    reviewAvgAge: 31.0,
+    reviewSampleCount: 44,
+    reviewSummary:
+      'OpenWork 503万（31歳・44人）／OpenMoney 636万（28.9歳・9件・中央値470万※AGSコンサルとは別）／ライトハウス 481万（34.7歳・39人）',
+    estimationMethodShort: '有価証券報告書（第31期・単体）公式値を採用',
+    estimationMethodDetail:
+      '2026年3月期有価証券報告書の単体平均年間給与6,887千円（約689万円・43.3歳・勤続19.4年・846名）を採用。前期（2025/3期）661万円から+28万円上昇。別法人「AGSコンサルティング」との混同を完全排除。',
+    credibilityRank: '最高（公式公表）',
+    credibilitySummary: '東証スタンダード上場・2026年3月期有報の単体公式値689万円（前期661万）',
+    credibilityDetail:
+      '法定開示の単体公式平均年収です。平均勤続19.4年・有給84〜85%・残業18hと極めて安定した埼玉・東京中心のSIerです。',
+    salaryByAge: {
+      age25: 418,
+      age30: 459,
+      age35: 529,
+      age40: 642,
+      age45: null,
+      age50: null,
+      basisNote: 'OpenWork（44人）25〜40歳実測準拠（45/50歳未確認）。',
+    },
+    corporateNote:
+      '東証スタンダード3648（連結売上286億円）。2025年4月1日に子会社ASAを吸収合併。2027年4月1日に子会社ABCを吸収合併予定。',
+    dataYear: '2026年3月期有報',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'AGS公式IR（2026/3期有報・6,887千円）', url: 'https://www.ags.co.jp/' },
+      { label: 'OW（44人・503万）／OM（9件・636万）／LH（39人・481万）' },
+    ],
+    unconfirmedItems: ['OpenWork 45/50歳値・ライトハウス40歳以上データ・独身寮詳細条件'],
+  },
+
+  'saison-tech': {
+    status: 'official',
+    officialSourceLabel: '2026年3月期（第57期）有価証券報告書・単体',
+    primarySalary: 764,
+    minSalary: 764,
+    maxSalary: 764,
+    companyAvgAge: 43.0,
+    companyAvgAgeNote: '43.0歳（2026年3月期有報・単体696名・勤続13.8年）',
+    reviewEstSalary: 628,
+    reviewAvgAge: 37.0,
+    reviewSampleCount: 98,
+    reviewSummary:
+      'OpenWork 627〜629万（37歳・98人）／OpenMoney 725万（31.3歳・21件・中央値660万）／ライトハウス 601万（38.3歳・82人）',
+    estimationMethodShort: '有価証券報告書（第57期・単体）公式値を採用',
+    estimationMethodDetail:
+      '2026年3月期（第57期）有価証券報告書の単体平均年間給与7,638千円（約764万円・43.0歳・勤続13.8年・696名）を採用。前期744万円から+20万円上昇。',
+    credibilityRank: '最高（公式公表）',
+    credibilitySummary: '東証スタンダード上場・2026年3月期有報の単体公式値764万円（前期744万）',
+    credibilityDetail:
+      '法定開示の単体公式平均年収です。2024年4月1日に「セゾン情報システムズ」から現社名へ変更。世界シェア級データ連携製品「HULFT」が強み。',
+    salaryByAge: {
+      age25: 456,
+      age30: 529,
+      age35: 574,
+      age40: 645,
+      age45: 746,
+      age50: 786,
+      basisNote: 'OpenWork（98人）全年代実測準拠。LH45〜49歳743万とも完全整合。',
+    },
+    corporateNote:
+      '東証スタンダード9640（2024年4月1日「セゾン情報システムズ」から商号変更）。クレディセゾン約46.8%保有・メルコグループ資本提携継続。',
+    dataYear: '2026年3月期（第57期有報）',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'セゾンテクノロジー公式IR（第57期有報・7,638千円）', url: 'https://www.saison-technology.com/' },
+      { label: 'OW（98人・628万）／OM（21件・725万）／LH（82人・601万）' },
+    ],
+    unconfirmedItems: [
+      '2026年3月期単体売上高・初任給（生涯設計給付金込33.1万 vs 別記載29.3万）の公式内訳',
+      '独身寮/社宅の現行詳細条件',
+    ],
+  },
+
+  totec: {
+    status: 'estimated',
+    primarySalary: 480,
+    minSalary: 440,
+    maxSalary: 520,
+    companyAvgAge: 35.0,
+    companyAvgAgeNote: '約35.0歳（キャリタス等・勤続約9.0年［グループ34.6歳］）',
+    reviewEstSalary: 435,
+    reviewAvgAge: 30.0,
+    reviewSampleCount: 188,
+    reviewSummary:
+      'OpenWork 435万（30歳・188人）／OpenMoney 461万（31.0歳・25件・中央値450万）／ライトハウス 419万（31.3歳・191人）',
+    estimationMethodShort: '平均年齢35歳×3媒体計404件整合＋賞与4ヶ月',
+    estimationMethodDetail:
+      '全社平均年齢35.0歳に対しOW35歳実測473万（188人）、LH35〜39歳444万（15人）、OM31歳461万。3媒体404件の収束と賞与約4ヶ月実績を踏まえ、440〜520万円（代表値480万円）と推定。',
+    credibilityRank: '中',
+    credibilitySummary: '3媒体計404件と厚い実測が400万円台後半で綺麗に整合',
+    credibilityDetail:
+      '名古屋・東京2本社の独立系大型SI＆エンジニアリング企業（単体3,186名・非上場・公式年収非公開）。残業少なめ（16.7h）で受け皿は広い一方、年収帯は穏健です。',
+    salaryByAge: {
+      age25: 382,
+      age30: 440,
+      age35: 473,
+      age40: 507,
+      age45: 546,
+      age50: null,
+      basisNote: 'OpenWork（188人）25〜45歳実測準拠（50歳未確認）。',
+    },
+    corporateNote:
+      '非上場独立系（2026/3期単体売上387億・連結438億・単体3,186名）。2026年4月にブール・ジャパンを吸収合併。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'トーテックアメニティ公式（2026/3期売上・2027卒初任給26.5万）', url: 'https://www.totec.jp/' },
+      { label: 'マイナビ・あさがく（残業16.7h・採用238名）／OW（188人・435万）／OM（25件・461万）／LH（191人・419万）' },
+    ],
+    unconfirmedItems: [
+      '単体公式平均年収・公式有給取得率（%）',
+      'OpenWork 50歳値・ライトハウス50歳以上データ',
+    ],
+  },
+
+  'hitachi-isc': {
+    status: 'estimated',
+    primarySalary: 715,
+    minSalary: 660,
+    maxSalary: 770,
+    companyAvgAge: 46.0,
+    companyAvgAgeNote: '46.0歳（2026年4月公式・勤続23.2年・従業員3,524名）',
+    reviewEstSalary: 626,
+    reviewAvgAge: 33.0,
+    reviewSampleCount: 102,
+    reviewSummary:
+      'OpenWork 626万（33歳・102人）／OpenMoney 627万（31.2歳・27件・中央値640万）／ライトハウス 587万（36.3歳）',
+    estimationMethodShort: '公式46歳×LH/OW40代水準＋日立ベア上振れ加味',
+    estimationMethodDetail:
+      '公式平均年齢46.0歳に対しLH40〜44歳641万・50〜54歳710万（線形補間46歳付近660〜685万）、OW40歳664万（45歳以降非公開）。役職定年・管理職頭打ち構造を踏まえつつ、日立グループ賃上げ・2026初任給28.7万/院31.2万を反映し660〜770万円（代表値715万円）と推定。',
+    credibilityRank: '低（参考幅）',
+    credibilitySummary: 'OW45歳以上非公開・LH50〜54歳が5人と極少のため参考幅',
+    credibilityDetail:
+      '日立製作所100%子会社（非上場・売上828億・営業利益108億・公式年収非公開）。制御（OT）×ITの専門性が高く家賃約70%補助も手厚い一方、45歳以降の統計不足により参考幅としています。',
+    salaryByAge: {
+      age25: 473,
+      age30: 573,
+      age35: 616,
+      age40: 664,
+      age45: null,
+      age50: null,
+      basisNote: 'OpenWork（102人）25〜40歳実測準拠（45/50歳未確認）。参考LH40〜44歳641万・50〜54歳710万（5人）。',
+    },
+    corporateNote:
+      '日立製作所100%子会社。2024年4月1日にACS（入退室管理）事業を日立ビルシステムへ分割承継（本体存続・日立アーバンイノベーション統合対象外）。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: '日立産業制御ソリューションズ公式（2026/4平均46歳・初任給28.7万/31.2万・有給80.6%）', url: 'https://www.hitachi-ics.co.jp/' },
+      { label: 'OW（102人・626万）／OM（27件・627万）／LH（587万）' },
+    ],
+    unconfirmedItems: [
+      '単体公式平均年収・家賃70%補助の地区別上限詳細',
+      'OpenWork 45/50歳値・ライトハウス全体人数および45〜49歳',
+    ],
+  },
+
+  'nec-fielding': {
+    status: 'estimated',
+    primarySalary: 745,
+    minSalary: 690,
+    maxSalary: 800,
+    companyAvgAge: 48.3,
+    companyAvgAgeNote: '48.3歳（3月末データ・勤続25.9年・連結4,957名［2026/3末］）',
+    reviewEstSalary: 612,
+    reviewAvgAge: 33.0,
+    reviewSampleCount: 214,
+    reviewSummary:
+      'OpenWork 612万（33歳・214人）／OpenMoney 638万（31.3歳・60件・中央値600万）／ライトハウス 562万（35.7歳・117人）',
+    estimationMethodShort: '2014最終有報691万アンカー×OW/LH高年層整合',
+    estimationMethodDetail:
+      '上場最終期（2014/3期有報）の公式実績691万円（43.3歳）をアンカーに、年齢+5歳（48.3歳）・12年分賃上げ・OW高年層（45歳806万/50歳809万：上振れ気味）とLH（45〜49歳647万/55〜59歳743万：保守的）を折衷し、690〜800万円（代表値745万円）と推定。',
+    credibilityRank: '中',
+    credibilitySummary: '旧上場最終有報691万(43.3歳)アンカー＋3媒体391件の厚いデータで整合',
+    credibilityDetail:
+      '2014年にNECがTOB完全子会社化（上場廃止）。2026年4月1日付で中間持株会社NESICホールディングス傘下へ移行しました。',
+    salaryByAge: {
+      age25: 459,
+      age30: 549,
+      age35: 661,
+      age40: 757,
+      age45: 806,
+      age50: 809,
+      basisNote: 'OpenWork（214人）全年代実測準拠。2014/3最終有報は691万（43.3歳・5,293名）。',
+    },
+    corporateNote:
+      '2026年4月1日付で親会社がNEC直接から中間持株会社NESICホールディングスへ移行（連結売上1,999億円・全国326拠点）。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'NECフィールディング公式（2026初任給27.24万/院30.0万・残業14.1〜14.5h）', url: 'https://www.fielding.co.jp/' },
+      { label: '旧2014/3期最終有報（691万・43.3歳）／OW（214人・612万）／OM（60件・638万）／LH（117人・562万）' },
+    ],
+    unconfirmedItems: [
+      '現行の公式平均年収・2026/3末単体従業員数および売上高',
+      '借上げ社宅（約75%負担）の上限・年数条件',
+    ],
+  },
+
+  fnet: {
+    status: 'estimated',
+    primarySalary: 805,
+    minSalary: 720,
+    maxSalary: 890,
+    companyAvgAge: null,
+    companyAvgAgeNote: '未確認（非上場のため非公開／勤続年数は過去開示で約22.5年）',
+    reviewEstSalary: 719,
+    reviewAvgAge: 34.0,
+    reviewSampleCount: 54,
+    reviewSummary:
+      'OpenWork 719万（34歳・54人）／OpenMoney 702万（29.0歳・25件・中央値700万）／ライトハウス 659万（36.2歳・24人）',
+    estimationMethodShort: '3媒体平均659〜719万＋ジョブ型・長期勤続補正',
+    estimationMethodDetail:
+      '公式平均年齢非公開だが長期勤続（約22.5年）を踏まえると全社平均は40代前後の可能性が高い。OW40歳1,003万（やや上振れ）とLH659万・OM702万、富士通準拠ジョブ型初任給29.4万をバランスさせ720〜890万円（代表値805万円）と推定。',
+    credibilityRank: '低（参考幅）',
+    credibilitySummary: '公式平均年齢非公開・2025/7通信キャリア事業の1FINITY移行直後で参考幅',
+    credibilityDetail:
+      '富士通100%子会社のネットワークSI中核（単独1,348名・売上618億円・公式年収非公開）。2025年7月に通信キャリア事業等が新設「1FINITY」へ移行しており、今後の人員構成・平均給与変化に留意が必要です。',
+    salaryByAge: {
+      age25: 492,
+      age30: 629,
+      age35: 852,
+      age40: 1003,
+      age45: 973,
+      age50: 851,
+      basisNote: 'OpenWork（54人）全年代実測準拠。40歳1,003万前後は少標本による上振れリスクに留意。',
+    },
+    corporateNote:
+      '富士通100%子会社（2026/3末単独1,348名）。2025年7月1日に通信キャリア向け事業等が富士通新設「1FINITY株式会社」へ統合・承継。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: '富士通ネットワークソリューションズ公式（2025年度売上618億・ジョブ型29.4万）', url: 'https://www.fujitsu.com/jp/group/fnets/' },
+      { label: 'OW（54人・719万）／OM（25件・702万）／LH（24人・659万）' },
+    ],
+    unconfirmedItems: [
+      '公式平均年収・公式全社平均年齢・新卒確定採用人数',
+      '1FINITY移行後の従業員移籍・売上内訳',
+    ],
+  },
+
+  'sony-gs': {
+    status: 'estimated',
+    primarySalary: 800,
+    minSalary: 700,
+    maxSalary: 900,
+    companyAvgAge: 41.7,
+    companyAvgAgeNote: '41.7歳（2025年4月1日・マイナビ公式・勤続15.7〜16.5年）',
+    reviewEstSalary: 652,
+    reviewAvgAge: 33.0,
+    reviewSampleCount: 48,
+    reviewSummary:
+      'OpenWork 652万（33歳・48人）／OpenMoney 887万（33.0歳・24件・中央値900万）／ライトハウス 676万（36.5歳・29人）',
+    estimationMethodShort: '旧蓄積OW/LHと2025〜26処遇改定・OM887万の折衷',
+    estimationMethodDetail:
+      '旧蓄積データのOW（40歳691万・45歳758万）・LH（676万）に対し、2025〜2026年の大幅処遇改定（大卒33.3万・院卒36.3万）を反映したOMは887万（中央値900万・24件）と+235万円の乖離あり。公式平均41.7歳と改定後水準を加味し700〜900万円（代表値800万円）と推定。',
+    credibilityRank: '低（参考幅）',
+    credibilitySummary: '旧口コミ(652〜676万)と最新処遇改定・OM(887万)に200万超の乖離があるため広幅',
+    credibilityDetail:
+      'ソニーグループ100%子会社（691名・売上435億・非上場・公式年収非公開）。直近の初任給大幅引上げにより、過去蓄積口コミより実態は上振れしている可能性が高いです。',
+    salaryByAge: {
+      age25: 519,
+      age30: 589,
+      age35: 642,
+      age40: 691,
+      age45: 758,
+      age50: null,
+      basisNote: 'OpenWork（48人）25〜45歳実測準拠（旧水準含む）。直近OMは平均887万（24件）・初任給大卒33.3万/院卒36.3万。',
+    },
+    corporateNote: 'ソニーグループ100%子会社（2026/4時点691名・2025年度売上435億円）。2025〜2026年に初任給大幅引上げ。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'ソニーグローバルソリューションズ公式（2026初任給33.3万/院36.3万）', url: 'https://www.sonyglobalsolutions.jp/' },
+      { label: 'マイナビ（41.7歳・勤続15.7〜16.5年）／OW（48人・652万）／OM（24件・887万）／LH（29人・676万）' },
+    ],
+    unconfirmedItems: [
+      '単体公式平均年収・公式有給取得率（%）',
+      'OpenWork 50歳値・ライトハウス年代別レンジ',
+    ],
+  },
+
+  'resona-digital-i': {
+    status: 'estimated',
+    primarySalary: 610,
+    minSalary: 540,
+    maxSalary: 680,
+    companyAvgAge: 36.8,
+    companyAvgAgeNote: '36.8歳（マイナビ2025年度表記・勤続約11年 ※別時点38.1歳記載あり）',
+    reviewEstSalary: 633,
+    reviewAvgAge: 36.0,
+    reviewSampleCount: 19,
+    reviewSummary:
+      'OpenWork 633万（36歳・19人）／OpenMoney 512万（30.4歳・10件・中央値515万）／ライトハウス 535万（31.7歳・22人）',
+    estimationMethodShort: '3媒体計51件折衷（平均年齢36.8歳近似）',
+    estimationMethodDetail:
+      '平均年齢36.8歳とほぼ同じOW（36歳633万・19人）に対し、OM（30.4歳512万・10件）・LH（31.7歳535万・22人）は控えめ。少標本かつ媒体差121万円のため540〜680万円（代表値610万円）と推定。',
+    credibilityRank: '低（参考幅）',
+    credibilitySummary: '3媒体計51人と少標本・OW年齢別表非公開のため参考幅',
+    credibilityDetail:
+      '日本IBM 51%・りそなHD 49%の合弁IT企業（旧ディアンドアイ情報システム）。売上高・公式平均年収は非公開です。',
+    salaryByAge: {
+      age25: null,
+      age30: null,
+      age35: null,
+      age40: null,
+      age45: null,
+      age50: null,
+      basisNote: '少標本のためOW/LHとも年齢別統計表は非公開・未確認（個別例：35歳750万・39歳890万）。',
+    },
+    corporateNote: '日本IBM 51%・りそなHD 49%合弁（2021年1月に現社名へ変更）。大阪本社・東京深川の2拠点。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: '日本IBM公式（りそなデジタル・アイ企業ページ）', url: 'https://www.ibm.com/jp-ja/about/subsidiaries/resona-digital-i' },
+      { label: 'マイナビ（36.8歳・勤続11年・残業22.6h）／OW（19人・633万）／OM（10件・512万）／LH（22人・535万）' },
+    ],
+    unconfirmedItems: [
+      '売上高・単体公式平均年収・公式有給取得率（%）',
+      'OW/LHの年齢別統計表・38.1歳表記との基準日差異',
+    ],
+  },
+
+  'nyk-bs': {
+    status: 'estimated',
+    primarySalary: 895,
+    minSalary: 780,
+    maxSalary: 1020,
+    companyAvgAge: null,
+    companyAvgAgeNote: '未確認（公式非公開／勤続11年［2025年度・マイナビ］）',
+    reviewEstSalary: 917,
+    reviewAvgAge: 31.0,
+    reviewSampleCount: 6,
+    reviewSummary:
+      'OpenMoney 917万（31.0歳・6件・中央値950万・範囲602〜1,150万）／OW・LH統計表は少標本で非公開',
+    estimationMethodShort: 'OM6件＋海運系年4回賞与・doda求人710〜1,080万（合併注記）',
+    estimationMethodDetail:
+      'OM集計（917万・n=6・中央値950万）およびdoda想定（710〜1,080万）・大卒28.7万＋年4回賞与（平常時約6ヶ月）を基準に、海運好況バイアスと2027年4月のYJK Solutions（約140名）吸収合併による希薄化リスクを考慮して780〜1,020万円（代表値895万円）と保守的に推定。',
+    credibilityRank: '低（参考幅）',
+    credibilitySummary: 'OM6件のみ・平均年齢非公開・2027/4 YJK合併による大幅変動リスクあり',
+    credibilityDetail:
+      '日本郵船100%子会社（旧NYKシステム総研、単体プロパー183名）。極めて高待遇な隠れ優良ですが、統計サンプル極小かつ2027年4月合併直前のため広い参考幅としています。',
+    salaryByAge: {
+      age25: null,
+      age30: null,
+      age35: null,
+      age40: null,
+      age45: null,
+      age50: null,
+      basisNote: '少標本のためOW/LH年齢別統計表なし（参考：OW個別口コミ目安25歳600万・30歳800万・40歳1,000〜1,100万）。',
+    },
+    corporateNote:
+      '旧NYKシステム総研（2009年4月現社名変更・日本郵船100%）。2026年12月24日合併契約締結、2027年4月1日付でYJK Solutions（約140名）と統合し横浜へ本社移転予定。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'NYK Business Systems公式（2026/3期売上194億・2027/4統合予定）', url: 'https://www.nykbs.co.jp/' },
+      { label: 'マイナビ（183名・残業12h・初任給28.7万）／OM（6件・917万・中央値950万）' },
+    ],
+    unconfirmedItems: [
+      '単体公式平均年収・公式平均年齢・公式有給取得率（%）',
+      'OpenWork・ライトハウス統計表・2027年4月統合後の給与水準',
+    ],
+  },
+
+  'chuden-cti': {
+    status: 'estimated',
+    primarySalary: 680,
+    minSalary: 620,
+    maxSalary: 740,
+    companyAvgAge: 40.5,
+    companyAvgAgeNote: '40.5歳（マイナビ40.4〜40.6歳・勤続16.8年・2026/6時点1,370名）',
+    reviewEstSalary: 598,
+    reviewAvgAge: 35.0,
+    reviewSampleCount: 37,
+    reviewSummary:
+      'OpenWork 598万（35歳・37人）／OpenMoney 530万（29.5歳・13件・中央値500万）／ライトハウス 516万（33.6歳・24人）',
+    estimationMethodShort: '公式平均40.5歳×OW40歳675万・45歳757万整合',
+    estimationMethodDetail:
+      '平均年齢40.5歳に対するOW補間は683万円（40歳675万・45歳757万）。少標本・LH/OM低め水準と2026年初任給（大卒26.3万・院卒28.4万）を踏まえ、620〜740万円（代表値680万円）と推定。',
+    credibilityRank: '低（参考幅）',
+    credibilitySummary: '3媒体計74人の少標本のため参考幅（OW40歳675万と整合）',
+    credibilityDetail:
+      '中部電力100%子会社（1,370名・売上763億円・非上場・公式年収非公開）。独身寮・男性育休100%・長期勤続（16.8年）の安定インフラ系です。',
+    salaryByAge: {
+      age25: null,
+      age30: 534,
+      age35: 592,
+      age40: 675,
+      age45: 757,
+      age50: null,
+      basisNote: 'OpenWork（37人）30〜45歳実測準拠（25/50歳未確認）。',
+    },
+    corporateNote: '中部電力100%子会社（2025年度売上763億円・2026年6月1,370名）。東海（名古屋）中心。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: '中電シーティーアイ公式（売上763億・2026初任給26.3万/28.4万）', url: 'https://www.cti.co.jp/' },
+      { label: 'マイナビ（40.4〜40.6歳・残業22.3h）／OW（37人・598万）／OM（13件・530万）／LH（24人・516万）' },
+    ],
+    unconfirmedItems: [
+      '単体公式平均年収・公式有給取得率（%）および日数定義差（15.1日 vs 21.1日）',
+      'OpenWork 25/50歳値・ライトハウス年代別レンジ',
+    ],
+  },
+
+  'fujifilm-ss': {
+    status: 'estimated',
+    primarySalary: 665,
+    minSalary: 610,
+    maxSalary: 720,
+    companyAvgAge: 40.0,
+    companyAvgAgeNote: '約40.0歳（公式・doda等・勤続約11年・単体1,791名［2026/3末］）',
+    reviewEstSalary: 630,
+    reviewAvgAge: 34.0,
+    reviewSampleCount: 90,
+    reviewSummary:
+      'OpenWork 630万（34歳・90人）／OpenMoney 593万（31.1歳・11件・中央値600万）／ライトハウス 616万（40歳・46人）',
+    estimationMethodShort: '3媒体計147件収束＋2027初任給30.7万/院33.5万加味',
+    estimationMethodDetail:
+      '平均40.0歳に対しOW40歳626万（90人）・LH40歳616万（IT系677万 vs 事務系525万）・OM593万と綺麗に収束。さらに2027年卒向け初任給の大幅引上げ（大卒30.74万・院卒33.53万）を加味し、610〜720万円（代表値665万円）と推定。',
+    credibilityRank: '中',
+    credibilitySummary: '3媒体計147件が600万円台前半に収束＋初任給大幅引上げを反映',
+    credibilityDetail:
+      '富士フイルムBI 100%子会社（1,791名・非上場・公式年収非公開）。自治体DX・有給90%超・残業17hの優良企業。IT部門（LH677万）とBPO事務部門（525万）で差がある点に留意してください。',
+    salaryByAge: {
+      age25: 516,
+      age30: 581,
+      age35: 633,
+      age40: 626,
+      age45: 593,
+      age50: null,
+      basisNote: 'OpenWork（90人）25〜45歳実測準拠（50歳未確認）。',
+    },
+    corporateNote:
+      '富士フイルムビジネスイノベーション100%子会社（2021年4月現社名変更・2026年8月集中印刷/DOS事業を吸収分割承継）。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: '富士フイルムシステムサービス公式（2026/3末1,791名・2027卒初任給30.7万/33.5万）', url: 'https://www.fujifilm.com/fbss/' },
+      { label: 'マイナビ（残業17h・有給90%超）／OW（90人・630万）／OM（11件・593万）／LH（46人・616万）' },
+    ],
+    unconfirmedItems: [
+      '単体公式平均年収・2026/3期単体売上高・公式賞与確定月数',
+      'OpenWork 50歳値・ライトハウス30歳以上の年代別数値',
+    ],
+  },
+
+  'nttdata-luweave': {
+    status: 'estimated',
+    primarySalary: 725,
+    minSalary: 660,
+    maxSalary: 785,
+    companyAvgAge: 41.4,
+    companyAvgAgeNote: '41.4歳（doda掲載データ・別求人41.9歳・勤続11.9年・877名［2026/4］）',
+    reviewEstSalary: 630,
+    reviewAvgAge: 33.0,
+    reviewSampleCount: 105,
+    reviewSummary:
+      'OpenWork 619〜630万（33歳・105〜106人）／OpenMoney 650万（31.4歳・36件・中央値656万）／ライトハウス 632万（35歳・43人）',
+    estimationMethodShort: '平均41.4歳×OW40歳722万・45歳733万整合',
+    estimationMethodDetail:
+      '平均年齢41.4歳に対するOW線形補間は725万円（40歳722万・45歳733万）。3媒体平均も619〜650万円に揃い、2026大卒初任給28.0万・doda中途レンジ（695〜1,000万）とも整合するため660〜785万円（代表値725万円）と推定。',
+    credibilityRank: '中',
+    credibilitySummary: '3媒体計184件超が綺麗に収束しOW41.4歳補間725万と一致',
+    credibilityDetail:
+      'NTTデータ100%子会社（旧NTTデータ・ジェトロニクス、2021年10月商号変更・2023年7月NTTデータ・フィナンシャル・ソリューションズ吸収統合）。寮・住宅手当原則なしに注意。',
+    salaryByAge: {
+      age25: 481,
+      age30: 600,
+      age35: 691,
+      age40: 722,
+      age45: 733,
+      age50: null,
+      basisNote: 'OpenWork（105人）25〜45歳実測準拠（50歳未確認）。',
+    },
+    corporateNote:
+      'NTTデータ100%子会社（2026/3期売上323億円・877名）。旧NTTデータ・ジェトロニクス（2021/10商号変更・2023/7金融子会社統合）。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'NTTデータルウィーブ公式（2026/4 877名・初任給28.0万/30.3万）', url: 'https://www.nttdata-luweave.com/' },
+      { label: 'マイナビ（2026/3期売上323億）・doda（41.4歳）／OW（105人・619〜630万）／OM（36件・650万）／LH（43人・632万）' },
+    ],
+    unconfirmedItems: [
+      '単体公式平均年収・有給取得率（%）実績',
+      'OpenWork 50歳値・OW619万 vs 630万の最新単一値確定',
+    ],
+  },
+
+  'nttdata-newson': {
+    status: 'estimated',
+    primarySalary: 535,
+    minSalary: 480,
+    maxSalary: 590,
+    companyAvgAge: 39.1,
+    companyAvgAgeNote: '39.1歳（マイナビ・doda 39.5歳・勤続11.5年・617名［2026/11］）',
+    reviewEstSalary: 516,
+    reviewAvgAge: 36.0,
+    reviewSampleCount: 30,
+    reviewSummary:
+      'OpenWork 516万（36歳・30人）／OpenMoney 495〜502万（28歳・8人・中央値490〜500万）／ライトハウス 426万（33.1歳・33人）',
+    estimationMethodShort: '平均39.1歳×OW40歳536万・3媒体折衷',
+    estimationMethodDetail:
+      '平均年齢39.1歳に対するOW補間は約530万円（35歳500万・40歳536万）。LH426万の下振れと少標本（OW30人・OM8人）を踏まえ480〜590万円（代表値535万円）と推定。',
+    credibilityRank: '低（参考幅）',
+    credibilitySummary: '3媒体計71人の少標本かつLH下振れ（426万）のため参考幅',
+    credibilityDetail:
+      'NTTデータ先端技術の子会社（＝NTTデータの孫会社）。残業13.6hと働きやすい一方、直接子会社より給与レンジは抑えめです。',
+    salaryByAge: {
+      age25: 394,
+      age30: 445,
+      age35: 500,
+      age40: 536,
+      age45: 554,
+      age50: null,
+      basisNote: 'OpenWork（30人）25〜45歳実測準拠（50歳未確認）。',
+    },
+    corporateNote: 'NTTデータ先端技術の子会社（NTTデータ孫会社・2026/11現在617名・2025/3期売上114億）。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'NTTデータ・ニューソン公式（2026/11現在617名）', url: 'https://www.newson.co.jp/' },
+      { label: 'マイナビ（39.1歳・残業13.6h・初任給27.55万）／OW（30人・516万）／OM（8人・498万）／LH（33人・426万）' },
+    ],
+    unconfirmedItems: [
+      'NTTデータ先端技術の正確な出資比率・単体公式平均年収・公式有給取得率（%）',
+      'OpenWork 50歳値・ライトハウス年代別レンジ',
+    ],
+  },
+
+  'cognizant-japan': {
+    status: 'estimated',
+    primarySalary: 725,
+    minSalary: 630,
+    maxSalary: 820,
+    companyAvgAge: null,
+    companyAvgAgeNote: '未確認（外資非上場のため非公開／勤続3.3〜4.4年）',
+    reviewEstSalary: 721,
+    reviewAvgAge: 39.0,
+    reviewSampleCount: 52,
+    reviewSummary:
+      'OpenWork 721万（39歳・52人）／OpenMoney 653万（31.4歳・28人・中央値545万）／ライトハウス 641万（36.3歳・30人）',
+    estimationMethodShort: '3媒体計110人収束＋外資職種格差（400万超差）考慮',
+    estimationMethodDetail:
+      '3媒体平均641〜721万円。ただしOW職種別でコンサル915万 vs SE673万 vs アナリスト505万と400万円超の格差、OM分布180〜1,850万・平均年齢非公開のため上限を広げ630〜820万円（代表値725万円）と推定。',
+    credibilityRank: '低（参考幅）',
+    credibilitySummary: '公式平均年齢非公開・職種差（コンサル915万 vs アナリスト505万）が極めて大きい',
+    credibilityDetail:
+      '米Cognizant日本法人（約1,000名・非上場・単体売上/年収非公開）。残業月4.5〜5.0h（マイナビ実績）と非常に良好ですが、外資特有の職種・グレード差に注意が必要です。',
+    salaryByAge: {
+      age25: 451,
+      age30: 588,
+      age35: 681,
+      age40: 737,
+      age45: 778,
+      age50: 827,
+      basisNote: 'OpenWork（52人）全年代実測準拠。職種別はコンサル915万・SE673万・アナリスト505万。',
+    },
+    corporateNote: '米Cognizant（NASDAQ: CTSH）日本法人（2025年11月渡辺宣彦社長就任・約1,000名・残業4.5〜5.0h）。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: 'コグニザントジャパン公式', url: 'https://www.cognizant.com/jp/ja' },
+      { label: 'マイナビ（勤続3.3〜4.4年・年俸420/450万・残業4.5〜5h）／OW（52人・721万）／OM（28人・653万）／LH（30人・641万）' },
+    ],
+    unconfirmedItems: [
+      '日本法人単体売上高・公式平均年収・公式平均年齢・有給取得率（%）',
+      'ライトハウス年代別レンジ',
+    ],
+  },
+
+  cardnet: {
+    status: 'estimated',
+    primarySalary: 695,
+    minSalary: 630,
+    maxSalary: 760,
+    companyAvgAge: 34.7,
+    companyAvgAgeNote: '約34.7歳（career-tetsujin/doda 34.3〜35.0歳・勤続約6年・417名［出向含］）',
+    reviewEstSalary: 678,
+    reviewAvgAge: 34.0,
+    reviewSampleCount: 46,
+    reviewSummary:
+      'OpenWork 678万（34歳・46人）／OpenMoney 719万（32.4歳・13人・中央値680万）／ライトハウス 607万（34歳・12人）',
+    estimationMethodShort: '平均34.7歳×3媒体607〜719万収束（OW35歳677万）',
+    estimationMethodDetail:
+      '平均年齢34.7歳とOW（34歳678万・35歳677万）・LH（34歳607万）・OM（32.4歳719万/中央値680万）の回答年齢が極めて近接。少標本（計71人）のブレを含め630〜760万円（代表値695万円）と推定。',
+    credibilityRank: '低（参考幅）',
+    credibilitySummary: '回答年齢は実態に近接するが、3媒体計71人の少標本・出向社員混在のため参考幅',
+    credibilityDetail:
+      'JCB連結子会社（NTTデータ・大手カード各社も出資・個別出資比率非公開）。417名に出向社員を含む点および2027年卒新卒採用再開（6名）に留意してください。',
+    salaryByAge: {
+      age25: null,
+      age30: 634,
+      age35: 677,
+      age40: null,
+      age45: null,
+      age50: null,
+      basisNote: 'OpenWork（46人）30・35歳実測準拠（他年代未確認）。',
+    },
+    corporateNote:
+      'JCB親会社・NTTデータ/主要カード各社出資（個別比率非公開・2025年度売上612億・417名出向含）。2027年卒新卒6名採用再開。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-25',
+    sources: [
+      { label: '日本カードネットワーク公式（2026/3末417名）', url: 'https://www.cardnet.co.jp/' },
+      { label: 'マイナビ（売上612億・残業27h・27卒6名）／OW（46人・678万）／OM（13人・719万）／LH（12人・607万）' },
+    ],
+    unconfirmedItems: [
+      '個別株主出資比率・公式平均年収・院卒初任給別額・有給取得率（%）',
+      'OpenWork 25/40/45/50歳値・ライトハウス年代別レンジ',
+    ],
+  },
 };

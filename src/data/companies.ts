@@ -11,6 +11,7 @@ import { MANUFACTURER_COMPANIES } from './manufacturerCompanies';
 import { NTT_GROUP_COMPANIES } from './nttGroupCompanies';
 import { RAILWAY_AND_WEB_IT_COMPANIES } from './railwayAndWebItCompanies';
 import { SIER_EXPANSION_COMPANIES } from './sierExpansionCompanies';
+import { SIER_EXPANSION_COMPANIES_2 } from './sierExpansionCompanies2';
 import { TELECOM_AND_OTHER_IT_COMPANIES } from './telecomAndOtherCompanies';
 import { USER_EXTRA_COMPANIES_PART1 } from './userCompaniesPart1';
 import { USER_EXTRA_COMPANIES_PART2 } from './userCompaniesPart2';
@@ -1689,6 +1690,7 @@ export const SIER_COMPANIES: SierCompany[] = [
   ...USER_EXTRA_COMPANIES_PART2,
   ...INDEPENDENT_AND_FOREIGN_EXTRA,
   ...SIER_EXPANSION_COMPANIES,
+  ...SIER_EXPANSION_COMPANIES_2,
   ...TELECOM_AND_OTHER_IT_COMPANIES,
   ...RAILWAY_AND_WEB_IT_COMPANIES,
   ...MANUFACTURER_COMPANIES,
