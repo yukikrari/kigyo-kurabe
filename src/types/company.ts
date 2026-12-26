@@ -4,7 +4,8 @@ export type IndustryGroup =
   | '通信・インフラ'
   | '鉄道・交通'
   | 'メーカー'
-  | 'カード・決済';
+  | 'カード・決済'
+  | '金融（IT職）';
 
 export type SierCategory =
   | 'メーカー系'
@@ -15,7 +16,8 @@ export type SierCategory =
   | 'その他IT・自社系'
   | '鉄道・鉄道IT'
   | 'メーカー（本体）'
-  | 'カード・決済';
+  | 'カード・決済'
+  | '金融（IT職）';
 
 export type RemoteWorkLevel =
   | 'フルリモート可'

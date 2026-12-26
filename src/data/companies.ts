@@ -6,11 +6,13 @@ import type {
 } from '../types/company';
 import { BIG4_CONSULTING_COMPANIES } from './big4ConsultingCompanies';
 import { CARD_AND_PAYMENT_COMPANIES } from './cardAndPaymentCompanies';
+import { FINANCE_IT_COMPANIES } from './financeItCompanies';
 import { INDEPENDENT_AND_FOREIGN_EXTRA } from './independentAndForeignCompanies';
 import { MAKER_EXTRA_COMPANIES } from './makerCompanies';
 import { MANUFACTURER_COMPANIES } from './manufacturerCompanies';
 import { NTT_GROUP_COMPANIES } from './nttGroupCompanies';
 import { RAILWAY_AND_WEB_IT_COMPANIES } from './railwayAndWebItCompanies';
+import { SIER_AND_TELECOM_EXPANSION_COMPANIES } from './sierAndTelecomExpansion';
 import { SIER_EXPANSION_COMPANIES } from './sierExpansionCompanies';
 import { SIER_EXPANSION_COMPANIES_2 } from './sierExpansionCompanies2';
 import { TELECOM_AND_OTHER_IT_COMPANIES } from './telecomAndOtherCompanies';
@@ -40,6 +42,7 @@ export const ALL_CATEGORIES: SierCategory[] = [
   '鉄道・鉄道IT',
   'メーカー（本体）',
   'カード・決済',
+  '金融（IT職）',
 ];
 
 export const ALL_DOMAINS: string[] = [
@@ -137,6 +140,14 @@ export const CATEGORY_STYLES: Record<
     softBg: 'bg-orange-50/60',
     border: 'border-amber-200',
     text: 'text-amber-900',
+  },
+  '金融（IT職）': {
+    badge: 'bg-indigo-50 text-indigo-900 border-indigo-200/80',
+    dot: 'bg-[#3A4F7A]',
+    hex: '#3A4F7A',
+    softBg: 'bg-indigo-50/60',
+    border: 'border-indigo-200',
+    text: 'text-indigo-900',
   },
 };
 
@@ -1710,6 +1721,8 @@ export const SIER_COMPANIES: SierCompany[] = [
   ...MANUFACTURER_COMPANIES,
   ...CARD_AND_PAYMENT_COMPANIES,
   ...BIG4_CONSULTING_COMPANIES,
+  ...SIER_AND_TELECOM_EXPANSION_COMPANIES,
+  ...FINANCE_IT_COMPANIES,
 ];
 
 export const COMPARISON_PRESETS: ComparisonPreset[] = [
@@ -1778,5 +1791,23 @@ export const COMPARISON_PRESETS: ComparisonPreset[] = [
     title: 'Big4 総合コンサル 4社（DEKAPAI）',
     subtitle: 'デロイト・EYSC・KPMG・PwC',
     companyIds: ['deloitte', 'eysc', 'kpmg-consulting', 'pwc-consulting'],
+  },
+  {
+    id: 'finance-it-top',
+    title: '金融機関本体 IT職 4社',
+    subtitle: '三菱UFJ銀行・三井住友銀行・みずほ銀行・東京海上日動',
+    companyIds: ['mufg-bank', 'smbc', 'mizuho-bank', 'tokiomarine-nichido'],
+  },
+  {
+    id: 'telecom-group-top',
+    title: '通信系グループ・セキュリティ 4社',
+    subtitle: 'NTTドコモビジネス・ラック・KDDIアイレット・QTnet',
+    companyIds: ['ntt-docomo-business', 'lac', 'kddi-iret', 'qtnet'],
+  },
+  {
+    id: 'foreign-cloud-top',
+    title: '外資IT・クラウド基盤 4社',
+    subtitle: '日本オラクル・SAPジャパン・デル・HCLTech',
+    companyIds: ['oracle-japan', 'sap-japan', 'dell-japan', 'hcl-japan'],
   },
 ];

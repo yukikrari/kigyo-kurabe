@@ -120,6 +120,7 @@ export const ALL_INDUSTRIES: IndustryGroup[] = [
   '鉄道・交通',
   'メーカー',
   'カード・決済',
+  '金融（IT職）',
 ];
 
 export function getCompanyIndustry(company: SierCompany): IndustryGroup {
@@ -142,6 +143,9 @@ export function getCompanyIndustry(company: SierCompany): IndustryGroup {
   }
   if (company.category === 'カード・決済') {
     return 'カード・決済';
+  }
+  if (company.category === '金融（IT職）') {
+    return '金融（IT職）';
   }
   return 'SIer';
 }

@@ -31,6 +31,8 @@ export const FINANCE_SIER_IDS = new Set<string>([
   'nttdata-luweave',
   'resona-digital-i',
   'ags',
+  'simplex',
+  'iwi',
 ]);
 
 /**
@@ -960,5 +962,131 @@ export const COMPANY_PLACEMENT_META: Record<string, CompanyPlacementMeta> = {
     tokyoLikelihood: 'high',
     shortLabel: '東京（大手町）中心・大阪/名古屋/福岡',
     note: '新卒初期配属・導入研修は原則東京ベース。地方案件は出張・現地勤務になるケースあり。',
+  },
+  // ===== 4軸拡充（国内SIer 6・外資IT 6・通信系G 6・金融本体IT 6） =====
+  simplex: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（虎ノ門・麻布台）※転勤基本なし',
+  },
+  terrasky: {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（日本橋）・大阪・福岡・地方サテライト（希望選択制）',
+  },
+  classmethod: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: 'フルリモート中心（全国可）・東京（日比谷）等',
+  },
+  'ryobi-systems': {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '岡山本社・東京（田町）・大阪・名古屋等',
+    note: '岡山と東京の2本社体制。配属部門によっては岡山・中国エリア配属の可能性があります。',
+  },
+  'kobelco-sys': {
+    type: '都市部中心',
+    tokyoLikelihood: 'medium',
+    shortLabel: '神戸本社・東京（高輪）・兵庫各所・広島等',
+    note: '神戸製鋼向け事業が厚く、関西（神戸・加古川・高砂等）配属の可能性も高いです。',
+  },
+  iwi: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（茅場町）中心・函館（希望者のみ）',
+  },
+  'oracle-japan': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（北青山）中心・各支社',
+  },
+  'sap-japan': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（大手町）中心・大阪・名古屋（リモート可）',
+  },
+  'infosys-japan': {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（大手町）・名古屋・大阪・客先',
+  },
+  'wipro-japan': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '横浜（みなとみらい）・大阪・都内客先',
+  },
+  'hcl-japan': {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（赤坂）中心・国内客先（千歳等あり）',
+  },
+  'dell-japan': {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（大手町）・川崎・大阪・名古屋・福岡・宮崎',
+    note: '2025年3月より原則「週5日出社義務化（RTO）」へ移行済。',
+  },
+  'ntt-docomo-business': {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（大手町）中心・全国/海外拠点',
+  },
+  'ntt-docomo-business-x': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（大崎）中心・島根Lab（転勤基本なし）',
+  },
+  lac: {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（平河町/東陽町/秋葉原）・名古屋・大阪・福岡',
+  },
+  'kddi-iret': {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（虎ノ門）・名古屋・大阪・博多（リモート83%）',
+  },
+  kag: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（高輪ゲートウェイ）・全国サテライト（フルリモート可）',
+  },
+  qtnet: {
+    type: '特定エリア中心',
+    tokyoLikelihood: 'low',
+    shortLabel: '福岡市中心・九州各県・東京支店',
+    note: '九州電力系のため勤務地の大半は福岡・九州エリアです。',
+  },
+  'mufg-bank': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: 'IT枠は大半が東京（大手町/品川/中野等）・大阪少数',
+  },
+  smbc: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: 'IT枠は初期原則東京（システム統括部等）・大阪あり',
+  },
+  'mizuho-bank': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: 'IT・AT枠は東京本部（大手町/丸の内等）中心',
+  },
+  'tokiomarine-nichido': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: 'SPEC-IT戦略は首都圏中心（同意なき転勤なし）',
+  },
+  nissay: {
+    type: '都市部中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京本部（丸の内）・大阪本店（エリア型は転勤なし）',
+  },
+  'jp-bank': {
+    type: '全国・製作所あり',
+    tokyoLikelihood: 'medium',
+    shortLabel: '初期全国配属の可能性あり→東京本社（大手町）',
+    note: '総合職（デジタル）は初期配属が全国各地の事業所となる場合があり、その後東京本社へ異動します（DS枠は東京直配属例あり）。',
   },
 };
