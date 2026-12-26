@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Check, Link2, Search, SlidersHorizontal, X } from 'lucide-react';
 import { SIER_COMPANIES } from './data/companies';
 import type { FilterState, SierCompany, SortKey } from './types/company';
 import {
@@ -7,6 +7,13 @@ import {
   DEFAULT_FILTER_STATE,
   filterAndSortCompanies,
 } from './utils/filterAndFormat';
+import {
+  buildShareSearch,
+  copyTextToClipboard,
+  type MainTab,
+  parseShareStateFromSearch,
+  type ViewMode,
+} from './utils/urlState';
 import { CompanyCard } from './components/CompanyCard';
 import { CompanyDetailModal } from './components/CompanyDetailModal';
 import { CompanyTable } from './components/CompanyTable';
@@ -14,16 +21,80 @@ import { ComparisonView } from './components/ComparisonView';
 import { FilterSidebar } from './components/FilterSidebar';
 import { PositioningMap } from './components/PositioningMap';
 
-type MainTab = 'explore' | 'compare' | 'map';
-type ViewMode = 'table' | 'list';
-
 export function App() {
-  const [activeTab, setActiveTab] = useState<MainTab>('explore');
-  const [viewMode, setViewMode] = useState<ViewMode>('table');
-  const [filter, setFilter] = useState<FilterState>(DEFAULT_FILTER_STATE);
-  const [compareIds, setCompareIds] = useState<string[]>([]);
-  const [detailCompany, setDetailCompany] = useState<SierCompany | null>(null);
+  const initialState = useMemo(
+    () =>
+      typeof window !== 'undefined'
+        ? parseShareStateFromSearch(window.location.search, SIER_COMPANIES)
+        : null,
+    []
+  );
+
+  const [activeTab, setActiveTab] = useState<MainTab>(
+    initialState?.activeTab ?? 'explore'
+  );
+  const [viewMode, setViewMode] = useState<ViewMode>(
+    initialState?.viewMode ?? 'table'
+  );
+  const [filter, setFilter] = useState<FilterState>(
+    initialState?.filter ?? DEFAULT_FILTER_STATE
+  );
+  const [compareIds, setCompareIds] = useState<string[]>(
+    initialState?.compareIds ?? []
+  );
+  const [detailCompany, setDetailCompany] = useState<SierCompany | null>(() => {
+    if (!initialState?.detailCompanyId) return null;
+    return (
+      SIER_COMPANIES.find((c) => c.id === initialState.detailCompanyId) ?? null
+    );
+  });
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [shareStatus, setShareStatus] = useState<'idle' | 'copied' | 'error'>(
+    'idle'
+  );
+  const shareTimerRef = useRef<number | null>(null);
+
+  const shareSearch = useMemo(
+    () =>
+      buildShareSearch({
+        activeTab,
+        viewMode,
+        filter,
+        compareIds,
+        detailCompanyId: detailCompany?.id ?? null,
+      }),
+    [activeTab, viewMode, filter, compareIds, detailCompany]
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const nextUrl = `${window.location.pathname}${shareSearch}${window.location.hash}`;
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (nextUrl !== currentUrl) {
+      window.history.replaceState(null, '', nextUrl);
+    }
+  }, [shareSearch]);
+
+  useEffect(() => {
+    return () => {
+      if (shareTimerRef.current !== null) {
+        window.clearTimeout(shareTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyShareLink = async () => {
+    if (typeof window === 'undefined') return;
+    const fullUrl = `${window.location.origin}${window.location.pathname}${shareSearch}`;
+    const ok = await copyTextToClipboard(fullUrl);
+    setShareStatus(ok ? 'copied' : 'error');
+    if (shareTimerRef.current !== null) {
+      window.clearTimeout(shareTimerRef.current);
+    }
+    shareTimerRef.current = window.setTimeout(() => {
+      setShareStatus('idle');
+    }, 2200);
+  };
 
   const filteredCompanies = useMemo(
     () => filterAndSortCompanies(SIER_COMPANIES, filter, 'primary'),
@@ -135,11 +206,42 @@ export function App() {
             </nav>
           </div>
 
-          <div className="hidden items-center gap-2.5 text-[11px] text-slate-500 md:flex">
-            <span className="rounded-[3px] border border-[#D8E1EC] bg-[#F4F7FB] px-2 py-0.5 font-num font-semibold text-[#1B365D]">
+          <div className="flex items-center gap-2.5 text-[11px] text-slate-500">
+            <span className="hidden rounded-[3px] border border-[#D8E1EC] bg-[#F4F7FB] px-2 py-0.5 font-num font-semibold text-[#1B365D] md:inline">
               {SIER_COMPANIES.length}社収録
             </span>
-            <span>公式公表値優先・非上場はOpenMoney年齢換算</span>
+            <span className="hidden xl:inline">
+              公式公表値優先・非上場はOpenMoney年齢換算
+            </span>
+            <button
+              type="button"
+              onClick={handleCopyShareLink}
+              title="現在の絞り込み・比較・表示状態の共有リンクをコピー"
+              className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded border px-2.5 text-[11.5px] font-semibold transition-colors ${
+                shareStatus === 'copied'
+                  ? 'border-[#0F6E6E]/40 bg-[#EFF7F7] text-[#0F6E6E]'
+                  : shareStatus === 'error'
+                    ? 'border-rose-300 bg-rose-50 text-rose-700'
+                    : 'border-[#D4DFEC] bg-white text-[#1B365D] hover:border-[#1B365D] hover:bg-[#F4F7FB]'
+              }`}
+            >
+              {shareStatus === 'copied' ? (
+                <>
+                  <Check className="h-3.5 w-3.5" />
+                  <span>コピー済</span>
+                </>
+              ) : shareStatus === 'error' ? (
+                <>
+                  <X className="h-3.5 w-3.5" />
+                  <span>失敗</span>
+                </>
+              ) : (
+                <>
+                  <Link2 className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">共有リンク</span>
+                </>
+              )}
+            </button>
           </div>
         </div>
       </header>
