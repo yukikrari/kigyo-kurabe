@@ -5815,4 +5815,188 @@ export const SALARY_AUDITS: Record<string, AuditedSalaryRecord> = {
     ],
     unconfirmedItems: ['公式賞与支給月数・春闘妥結額', 'ライトハウス45歳以上データ'],
   },
+
+  // =========================================================================
+  // DEKAPAI補完（Big4総合コンサル4社）：2026-12-26 調査・独立再検証完了
+  // =========================================================================
+
+  deloitte: {
+    status: 'estimated',
+    primarySalary: 975,
+    minSalary: 900,
+    maxSalary: 1050,
+    companyAvgAge: null,
+    companyAvgAgeNote: '未確認（非上場合同会社のため公式非公開・DB便宜表記33.0歳）',
+    reviewEstSalary: 943,
+    reviewAvgAge: 31.0,
+    reviewSampleCount: 1714,
+    reviewSummary:
+      'OpenWork 943万（31歳・1,714人）／OpenMoney 993万（30.4歳・2,648件・中央値909万／コンサル職平均983万・中央値900万）／ライトハウス 943万（33.0歳・333人）',
+    estimationMethodShort: '3媒体計4,695件収束＋中央値909万・外れ値抑制',
+    estimationMethodDetail:
+      '3媒体（OW 943万・LH 943万・OM中央値909万）がいずれも909〜943万円に収束。OM平均993万円は上限14,100万の外れ値（パートナー層等）で中央値より+84万押し上げられているため過大推定を抑制し、900〜1,050万円（代表値975万円）と推定。',
+    credibilityRank: '低（参考幅）',
+    credibilitySummary:
+      '3媒体計4,695件と極めて豊富だが、公式平均年齢非公開・職位間格差が大きいため参考幅',
+    credibilityDetail:
+      '2025年12月1日付で旧デロイト トーマツ コンサルティング（DTC）・DTFA・DTRAの3法人が合併した「合同会社デロイト トーマツ」（有限責任監査法人トーマツは別法人）です。アナリスト500〜700万〜マネージャー1,300〜1,600万超と職位差が大きい点に留意してください。',
+    salaryByAge: {
+      age25: 666,
+      age30: 872,
+      age35: 1090,
+      age40: 1263,
+      age45: 1357,
+      age50: 1390,
+      basisNote: 'OpenWork（1,714人）全年代実測準拠。OM中央値909万・固定残業40h込（M以上は対象外）。',
+    },
+    corporateNote:
+      '2025年12月1日、旧DTC・DTFA・DTRA合併により合同会社デロイト トーマツ発足（約12,000名）。FY26グループ業務収入4,196億62百万円（単体非公開）。新卒初任給：学士580.3万／修士600.1万（月40h固定残業込・賞与別）。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-26',
+    sources: [
+      { label: 'デロイト トーマツ公式', url: 'https://www.deloitte.com/jp/ja.html' },
+      { label: '新卒採用募集要項（dtlc-new-grad）', url: 'https://www.deloitte.com/jp/ja/careers/dtlc-new-grad.html' },
+      { label: 'OW（1,714人・943万）／OM（2,648件・993万・中央値909万）／LH（333人・943万）' },
+    ],
+    unconfirmedItems: [
+      '公式平均年収・公式全社平均年齢・単体売上高（非上場・合同会社のため非公開）',
+      '3法人合併後の確定新卒採用人数（旧DTC参考：2024年392名等）',
+    ],
+  },
+
+  eysc: {
+    status: 'estimated',
+    primarySalary: 950,
+    minSalary: 880,
+    maxSalary: 1020,
+    companyAvgAge: null,
+    companyAvgAgeNote: '未確認（非上場のため公式非公開・DB便宜表記33.0歳）',
+    reviewEstSalary: 927,
+    reviewAvgAge: 32.0,
+    reviewSampleCount: 717,
+    reviewSummary:
+      'OpenWork 927万（32歳・717人）／OpenMoney 1,002万（30.4歳・1,228人・中央値約900万）／ライトハウス 948万（約32.8歳・125〜140人前後）',
+    estimationMethodShort: 'OW・LH・OM中央値約900万収束＋外れ値抑制',
+    estimationMethodDetail:
+      'OW 927万（717人）・LH 948万・OM中央値約900万が900〜948万円に収束。OM平均1,002万は上限6,000万等の外れ値により中央値比+102万高いため保守的に抑え、アクセンチュア（920万）超・デロイト/IBM（975万）未満の880〜1,020万円（代表値950万円）と推定。',
+    credibilityRank: '低（参考幅）',
+    credibilitySummary:
+      '3媒体約2,070件超と豊富だが、公式平均年齢非公開・職位差が大きいため参考幅',
+    credibilityDetail:
+      '非上場株式会社（単体売上1,312億円・2026年6月期官報決算公告確認済、4,398名［2026/7/1公式］）。スタッフ500〜800万〜マネージャー1,000〜1,500万と昇格連動のレンジ幅に留意してください。',
+    salaryByAge: {
+      age25: 633,
+      age30: 854,
+      age35: 1049,
+      age40: 1194,
+      age45: 1285,
+      age50: 1341,
+      basisNote: 'OpenWork（717人）全年代実測準拠。OM中央値約900万（固定残業50h込・M以上対象外）。',
+    },
+    corporateNote:
+      '2025/7 EY-Parthenon体制拡張。2026/6期（第28期官報）売上1,312億3,900万円（+13.6%）・純利益22億100万円。新卒年俸：590.0万（戦略610.0万／月50h固定残業込・賞与別）。2026/11福岡拠点拡張移転。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-26',
+    sources: [
+      { label: 'EYSC公式', url: 'https://www.eysc.jp/' },
+      { label: 'EYSC公式採用サイト', url: 'https://www.eysc.jp/recruit/' },
+      { label: '官報決算公告（第28期 2026/6期）・OW（717人・927万）／OM（1,228人・1,002万）／LH（948万）' },
+    ],
+    unconfirmedItems: [
+      '公式平均年収・公式全社平均年齢（非公開）',
+      '2026年新卒の年間合計採用人数（4月入社164名＋秋入社枠未公表）',
+      'ライトハウスの正確な単一回答者数',
+    ],
+  },
+
+  'kpmg-consulting': {
+    status: 'estimated',
+    primarySalary: 1000,
+    minSalary: 920,
+    maxSalary: 1080,
+    companyAvgAge: 37.0,
+    companyAvgAgeNote: '37.0歳（公式採用サイト「数字で見るKPMGコンサルティング」公表値）',
+    reviewEstSalary: 955,
+    reviewAvgAge: 33.0,
+    reviewSampleCount: 313,
+    reviewSummary:
+      'OpenWork 955万（33歳・313人）／OpenMoney 1,026万（32.2歳・744件・中央値約900万）／ライトハウス 951万（34.4歳・件数未確認）',
+    estimationMethodShort: 'OW・LH・OM中央値＋公式37.0歳（中途78%）考慮',
+    estimationMethodDetail:
+      'OW 955万（33歳）を公式平均年齢37.0歳へ線形補間すると約1,017万円だが、中途比率78.1%（非若手中途含む）・OM中央値約900万（平均1,026万との差+126万は外れ値影響）・LH 951万を加味し、920〜1,080万円（代表値1,000万円）に保守抑制。',
+    credibilityRank: '中',
+    credibilitySummary:
+      '公式平均年齢（37.0歳）が確認できた唯一のBig4だが、公式年収非公開・外れ値/職位差ありのため中評価',
+    credibilityDetail:
+      'KPMGジャパン／KPMGアドバイザリーHD傘下（2025/12設立）。公式採用サイトで2,447名（2026/7/1・中途78.1%）・平均年齢37.0歳を確認。単体売上高・公式平均年収は非公開です。',
+    salaryByAge: {
+      age25: 692,
+      age30: 792,
+      age35: 945,
+      age40: 1124,
+      age45: 1297,
+      age50: 1441,
+      basisNote: 'OpenWork（313人）全年代実測準拠。OM中央値約900万。',
+    },
+    corporateNote:
+      '2025/12 KPMGアドバイザリーHD発足・2026/8「KPMG AiX」・2026/12「KPMG Cyber」新設。新卒標準年収（理論標準賞与＋月50h固定残業込）：学士644.2万／修士664.2万／戦略745.4万（※賞与別のD/E/Pと月額単純比較不可）。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-26',
+    sources: [
+      { label: 'KPMGジャパン公式', url: 'https://kpmg.com/jp/ja/about.html' },
+      { label: 'KPMGコンサルティング公式採用', url: 'https://recruit.kpmg-consulting.jp/' },
+      { label: 'KPMGアドバイザリーHD設立リリース', url: 'https://kpmg.com/jp/ja/home/media/press-releases/2025/11/kpmg-kah-establishment.html' },
+      { label: 'OW（313人・955万）／OM（744件・1,026万）／LH（951万）' },
+    ],
+    unconfirmedItems: [
+      '単体売上高・公式平均年収（非公開。DB売上1,480億円はあずさ監査法人参考値）',
+      '賞与除外の月例初任給単体額（非公開）',
+      'ライトハウスの回答者数・残業・有給数値',
+    ],
+  },
+
+  'pwc-consulting': {
+    status: 'estimated',
+    primarySalary: 1040,
+    minSalary: 960,
+    maxSalary: 1120,
+    companyAvgAge: null,
+    companyAvgAgeNote: '未確認（非上場合同会社のため公式非公開・DB便宜表記33.0歳）',
+    reviewEstSalary: 1020,
+    reviewAvgAge: 32.0,
+    reviewSampleCount: 951,
+    reviewSummary:
+      'OpenWork 1,020万（32歳・951人）／OpenMoney 1,083万（30.9歳・1,499件・中央値950万）／ライトハウス 980万（32.7歳・160人）',
+    estimationMethodShort: '3媒体計2,610件収束＋外れ値インフレ抑制',
+    estimationMethodDetail:
+      'OW 1,020万・OM中央値950万・LH 980万と全指標でBig4首位。OM平均1,083万は上限6,500万等の外れ値により中央値比+133万高いため上限1,150万超へのインフレを避け、960〜1,120万円（代表値1,040万円）と保守的に推定。',
+    credibilityRank: '低（参考幅）',
+    credibilitySummary:
+      '3媒体2,610件と豊富でBig4首位水準は明確だが、公式平均年齢非公開・職位差が大きいため参考幅',
+    credibilityDetail:
+      'PwC Japanグループの中核コンサル合同会社（戦略部門Strategy&を内包。M&A系のPwCアドバイザリー合同会社は別法人）。Associate平均749万〜Manager平均1,466万と急峻な昇給カーブが特徴です。',
+    salaryByAge: {
+      age25: 695,
+      age30: 882,
+      age35: 1090,
+      age40: 1294,
+      age45: 1465,
+      age50: 1577,
+      basisNote: 'OpenWork（951人）全年代実測準拠。OM中央値950万（Associate 749万 / SA 1,016万 / M 1,466万）。',
+    },
+    corporateNote:
+      '2026/7/1社長交代（樋崎充氏）。PwC JapanグループFY26業務収益3,579億円（+16.0%・単体非公開）。新卒標準年俸：学士639.1万／修士661.7万（月30h固定残業込・業績賞与別）。単体人員約5,650名（参考：2026/10被保険者6,157人）。',
+    dataYear: '2025〜2026年集計',
+    auditedAt: '2026-12-26',
+    sources: [
+      { label: 'PwCコンサルティング公式概要', url: 'https://www.pwc.com/jp/ja/about-us/member/consulting.html' },
+      { label: 'PwC Japan アニュアルレビュー2026', url: 'https://www.pwc.com/jp/ja/about-us/annual-review.html' },
+      { label: 'OW（951人・1,020万）／OM（1,499件・1,083万・中央値950万）／LH（160人・980万）' },
+    ],
+    unconfirmedItems: [
+      '合同会社単体の売上高・公式平均年収・公式平均年齢（非公開）',
+      '最新の新卒単体確定採用人数（外部推計300名前後）',
+      'Strategy&新卒枠の公式固定年俸単体額',
+    ],
+  },
 };

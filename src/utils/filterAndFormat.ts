@@ -1011,8 +1011,18 @@ export function filterAndSortCompanies(
     }
 
     if (getDisplaySalary(c, salaryMode) < filter.minSalary) return false;
-    if (c.overtimeHours > filter.maxOvertime) return false;
-    if (c.paidLeaveRate < filter.minPaidLeave) return false;
+    if (
+      filter.maxOvertime < DEFAULT_FILTER_STATE.maxOvertime &&
+      c.overtimeHours > filter.maxOvertime
+    ) {
+      return false;
+    }
+    if (
+      filter.minPaidLeave > DEFAULT_FILTER_STATE.minPaidLeave &&
+      c.paidLeaveRate < filter.minPaidLeave
+    ) {
+      return false;
+    }
 
     return true;
   });

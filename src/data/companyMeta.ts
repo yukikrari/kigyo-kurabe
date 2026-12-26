@@ -937,4 +937,28 @@ export const COMPANY_PLACEMENT_META: Record<string, CompanyPlacementMeta> = {
     tokyoLikelihood: 'high',
     shortLabel: '東京（新宿・大久保）中心',
   },
+  deloitte: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（丸の内）中心・大阪/名古屋/福岡等（出張あり）',
+    note: '新卒導入・配属の中心は東京（丸の内二重橋ビル）。プロジェクトにより全国・海外出張あり。',
+  },
+  eysc: {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（日比谷）中心・大阪/京都/福岡',
+    note: '新卒配属の中心は東京本社。福岡拠点は2026年11月に天神ビジネスセンターⅡへ拡張移転。',
+  },
+  'kpmg-consulting': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（大手町）中心・大阪/名古屋/京都/福岡',
+    note: '初期配属の大半は東京本社（希望受理時は地方拠点）。案件により出張・常駐あり。',
+  },
+  'pwc-consulting': {
+    type: '首都圏中心',
+    tokyoLikelihood: 'high',
+    shortLabel: '東京（大手町）中心・大阪/名古屋/福岡',
+    note: '新卒初期配属・導入研修は原則東京ベース。地方案件は出張・現地勤務になるケースあり。',
+  },
 };

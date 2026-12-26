@@ -4,6 +4,7 @@ import type {
   SierCategory,
   SierCompany,
 } from '../types/company';
+import { BIG4_CONSULTING_COMPANIES } from './big4ConsultingCompanies';
 import { CARD_AND_PAYMENT_COMPANIES } from './cardAndPaymentCompanies';
 import { INDEPENDENT_AND_FOREIGN_EXTRA } from './independentAndForeignCompanies';
 import { MAKER_EXTRA_COMPANIES } from './makerCompanies';
@@ -1708,6 +1709,7 @@ export const SIER_COMPANIES: SierCompany[] = [
   ...RAILWAY_AND_WEB_IT_COMPANIES,
   ...MANUFACTURER_COMPANIES,
   ...CARD_AND_PAYMENT_COMPANIES,
+  ...BIG4_CONSULTING_COMPANIES,
 ];
 
 export const COMPARISON_PRESETS: ComparisonPreset[] = [
@@ -1770,5 +1772,11 @@ export const COMPARISON_PRESETS: ComparisonPreset[] = [
     title: '商社系SIer 4社',
     subtitle: 'CTC・SCSK・三井情報・丸紅I-DIGIO',
     companyIds: ['ctc', 'scsk', 'mki', 'marubeni-idigio'],
+  },
+  {
+    id: 'big4-consulting-top',
+    title: 'Big4 総合コンサル 4社（DEKAPAI）',
+    subtitle: 'デロイト・EYSC・KPMG・PwC',
+    companyIds: ['deloitte', 'eysc', 'kpmg-consulting', 'pwc-consulting'],
   },
 ];
